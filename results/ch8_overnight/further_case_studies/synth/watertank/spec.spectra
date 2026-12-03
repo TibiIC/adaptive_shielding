@@ -1,0 +1,23 @@
+module WaterTank
+// Draft after Alshiekh et al. 2018 (water tank): level 0..100, keep 1..99; valve keeps its position >= 3 steps
+// after a switch. Inflow 1..2 when open, outflow 0..1 (normal dynamics). Natural shift: outflow up to 2.
+
+env Int(0..100) level;
+sys boolean open;
+sys Int(0..3) dwell;
+
+assumption -- start_half
+	level = 50;
+assumption -- open_rises
+	G(open -> next(level) >= level & next(level) <= level + 2);
+assumption -- closed_drains_slowly
+	G(!open -> next(level) <= level & next(level) >= level - 1);
+
+guarantee -- start_closed
+	!open & dwell = 3;
+guarantee -- level_safe
+	G(level >= 1 & level <= 99);
+guarantee -- dwell_count
+	G((next(open) != open -> next(dwell) = 0) & (next(open) = open & dwell < 3 -> next(dwell) = dwell + 1) & (next(open) = open & dwell = 3 -> next(dwell) = 3));
+guarantee -- min_dwell
+	G(dwell < 3 -> next(open) = open);

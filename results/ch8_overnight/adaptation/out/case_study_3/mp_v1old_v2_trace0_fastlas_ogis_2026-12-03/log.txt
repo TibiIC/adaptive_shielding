@@ -1,0 +1,20 @@
+[SpecLogger] Started at: 2026-12-03 02:02:20.130295
+[SpecLogger] Learned Index: 0, learning_type: assumption weakening, learning_steps: 1, learning_time: 0.0
+[SpecLogger] Learned Index: 1, learning_type: assumption weakening, learning_steps: 1, learning_time: 0.0
+[SpecLogger] Learned Index: 2, learning_type: assumption weakening, learning_steps: 1, learning_time: 0.0
+[SpecLogger] Learned Index: 3, learning_type: assumption weakening, learning_steps: 1, learning_time: 0.0
+[SpecLogger] Learned Index: 4, learning_type: assumption weakening, learning_steps: 1, learning_time: 0.0
+[SpecLogger] Learned Index: 5, learning_type: assumption weakening, learning_steps: 1, learning_time: 0.0
+[SpecLogger] Learned Index: 6, learning_type: assumption weakening, learning_steps: 1, learning_time: 0.0
+[SpecLogger] Learned Index: 7, learning_type: assumption weakening, learning_steps: 1, learning_time: 0.0
+[SpecLogger] Learned Index: 8, learning_type: assumption weakening, learning_steps: 1, learning_time: 0.0
+[SpecLogger] Learned Index: 9, learning_type: assumption weakening, learning_steps: 1, learning_time: 0.0
+[SpecLogger] Learned Index: 10, learning_type: assumption weakening, learning_steps: 1, learning_time: 0.0
+[SpecLogger] Learned Index: 11, learning_type: assumption weakening, learning_steps: 1, learning_time: 0.0
+[SpecLogger] Learned Index: 12, learning_type: assumption weakening, learning_steps: 1, learning_time: 0.0
+[SpecLogger] Learned Index: 13, learning_type: assumption weakening, learning_steps: 1, learning_time: 0.0
+[SpecLogger] Learned Index: 14, learning_type: assumption weakening, learning_steps: 1, learning_time: 0.0
+[SpecLogger] Learned Index: 15, learning_type: assumption weakening, learning_steps: 1, learning_time: 0.0
+[SpecLogger] Learned Index: 16, learning_type: assumption weakening, learning_steps: 1, learning_time: 0.0
+[SpecLogger] Learned Index: 17, learning_type: assumption weakening, learning_steps: 1, learning_time: 0.0
+[SpecLogger] Learned Index: 18, learning_type: assumption weakening, learning_steps: 1, learning_time: 0.0

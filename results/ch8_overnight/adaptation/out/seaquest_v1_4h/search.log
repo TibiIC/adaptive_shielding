@@ -1,0 +1,103 @@
+JVM started successfully
+[     0.0s] START  original.spectra / violation_trace_0.txt  [fastlas (n_runs=10)]
+PERF kind=realisability seconds=10.870 cached=0 status=ok
+PERF kind=clingo seconds=3.649 cached=0 status=ok
+[    21.9s] NODE   d0 n1  ASM   queue 0
+PERF kind=clingo seconds=3.600 cached=0 status=ok
+ILPTASK start depth=0 kind=con epoch=1796303016.8
+PERF kind=fastlas seconds=589.450 cached=0 status=ok
+PERF kind=fastlas seconds=412.081 cached=0 status=ok
+PERF kind=fastlas seconds=425.218 cached=0 status=ok
+PERF kind=fastlas seconds=368.261 cached=0 status=ok
+PERF kind=fastlas seconds=375.395 cached=0 status=ok
+PERF kind=fastlas seconds=360.253 cached=0 status=ok
+PERF kind=fastlas seconds=349.065 cached=0 status=ok
+PERF kind=fastlas seconds=334.577 cached=0 status=ok
+PERF kind=fastlas seconds=571.147 cached=0 status=ok
+PERF kind=fastlas seconds=464.580 cached=0 status=ok
+ILPTASK end depth=0 kind=con epoch=1796307270.1 seconds=4253.269 solutions=10 status=ok
+ILPTASK start depth=0 kind=ant epoch=1796307270.1
+PERF kind=fastlas seconds=1973.834 cached=0 status=ok
+ILPTASK end depth=0 kind=ant epoch=1796309247.2 seconds=1977.079 solutions=0 status=ok
+ILPTASK start depth=0 kind=ev epoch=1796309247.2
+PERF kind=fastlas seconds=581.626 cached=0 status=ok
+ILPTASK end depth=0 kind=ev epoch=1796309832.9 seconds=585.746 solutions=1 status=ok
+[ 1h54m07s] LEARN  d0 n1  11 candidate(s)  (1h53m45s)
+PERF kind=realisability seconds=6.039 cached=0 status=ok
+[ 1h54m15s] VERIFY d0 n1    (8.0s)
+PERF kind=realisability seconds=0.001 cached=1 status=ok
+PERF kind=clingo seconds=3.676 cached=0 status=ok
+[ 1h54m28s] SOLVED d0 n1  leaf #0
+SOLUTION seq=1 id=0 new=1 seconds=6868.728 time=2026-12-03T14:57:37Z depth=1 node=1 iteration=0 step=asm sha256=b9279ab8ba74e65de50cafd5d86856274c59363e20ac4c6499956c712170e183
+PERF kind=realisability seconds=3.675 cached=0 status=ok
+[ 1h54m37s] VERIFY d0 n1    (6.6s)
+PERF kind=realisability seconds=0.001 cached=1 status=ok
+PERF kind=clingo seconds=3.773 cached=0 status=ok
+[ 1h54m50s] SOLVED d0 n1  leaf #1
+SOLUTION seq=2 id=1 new=1 seconds=6890.870 time=2026-12-03T14:57:59Z depth=1 node=1 iteration=0 step=asm sha256=d61f3dcfcf034374afa82443d6f4896a127f83d64f4cd658a971390e34c9799c
+PERF kind=realisability seconds=2.072 cached=0 status=ok
+PERF kind=realisability seconds=0.001 cached=1 status=ok
+PERF kind=clingo seconds=3.701 cached=0 status=ok
+[ 1h55m10s] SOLVED d0 n1  leaf #2
+SOLUTION seq=3 id=2 new=1 seconds=6910.126 time=2026-12-03T14:58:19Z depth=1 node=1 iteration=0 step=asm sha256=f2185b8092f504516bfe6ef5f04779995de136be24b8927a2de030e5233b5004
+PERF kind=realisability seconds=2.228 cached=0 status=ok
+PERF kind=realisability seconds=0.001 cached=1 status=ok
+PERF kind=clingo seconds=4.028 cached=0 status=ok
+[ 1h55m30s] SOLVED d0 n1  leaf #3
+SOLUTION seq=4 id=3 new=1 seconds=6931.223 time=2026-12-03T14:58:40Z depth=1 node=1 iteration=0 step=asm sha256=32f4b53729d9b5f52c5c3cbd98281a3b21739db0eb6c71a2c8c227e588b1bd81
+PERF kind=realisability seconds=1.947 cached=0 status=ok
+PERF kind=realisability seconds=0.001 cached=1 status=ok
+PERF kind=clingo seconds=3.824 cached=0 status=ok
+[ 1h55m50s] SOLVED d0 n1  leaf #4
+SOLUTION seq=5 id=4 new=1 seconds=6950.456 time=2026-12-03T14:58:59Z depth=1 node=1 iteration=0 step=asm sha256=ef487495d3e0a4f125f849661214b4b42817ca3602336f1775ffac41d92bb596
+PERF kind=realisability seconds=1.619 cached=0 status=ok
+PERF kind=realisability seconds=0.001 cached=1 status=ok
+PERF kind=clingo seconds=3.772 cached=0 status=ok
+[ 1h56m09s] SOLVED d0 n1  leaf #5
+SOLUTION seq=6 id=5 new=1 seconds=6969.196 time=2026-12-03T14:59:18Z depth=1 node=1 iteration=0 step=asm sha256=1d20103e04ade88a2f558b576f42ccb56b9559dbf47f57a6e2503dfa721c0a29
+PERF kind=realisability seconds=1.604 cached=0 status=ok
+PERF kind=realisability seconds=0.001 cached=1 status=ok
+PERF kind=clingo seconds=3.834 cached=0 status=ok
+[ 1h56m28s] SOLVED d0 n1  leaf #6
+SOLUTION seq=7 id=6 new=1 seconds=6988.282 time=2026-12-03T14:59:37Z depth=1 node=1 iteration=0 step=asm sha256=c34f65d6eb398f5f0aad28b977ec59677bf484b6aebe4b25f03ba8c6ea4dc392
+PERF kind=realisability seconds=2.086 cached=0 status=ok
+PERF kind=realisability seconds=0.001 cached=1 status=ok
+PERF kind=clingo seconds=3.462 cached=0 status=ok
+[ 1h56m47s] SOLVED d0 n1  leaf #7
+SOLUTION seq=8 id=7 new=1 seconds=7007.173 time=2026-12-03T14:59:56Z depth=1 node=1 iteration=0 step=asm sha256=9c59e7fe6037e9951c54e9785ffad96632f15951c270ed1dcf7224d0d93d4843
+PERF kind=realisability seconds=1.844 cached=0 status=ok
+PERF kind=realisability seconds=0.001 cached=1 status=ok
+PERF kind=clingo seconds=4.200 cached=0 status=ok
+[ 1h57m09s] SOLVED d0 n1  leaf #8
+SOLUTION seq=9 id=8 new=1 seconds=7029.509 time=2026-12-03T15:00:18Z depth=1 node=1 iteration=0 step=asm sha256=2cdf347a062df3e47d257c2646fe7e296fe86008e9bcc675b2bacfee2309c097
+PERF kind=realisability seconds=1.808 cached=0 status=ok
+PERF kind=realisability seconds=0.001 cached=1 status=ok
+PERF kind=clingo seconds=4.530 cached=0 status=ok
+[ 1h57m30s] SOLVED d0 n1  leaf #9
+SOLUTION seq=10 id=9 new=1 seconds=7050.006 time=2026-12-03T15:00:38Z depth=1 node=1 iteration=0 step=asm sha256=788f06c8b134b5fc369537658856a42aae4839cc654a077550693a0c764a1821
+PERF kind=realisability seconds=5.428 cached=0 status=ok
+[ 1h57m40s] VERIFY d0 n1    (7.8s)
+PERF kind=realisability seconds=0.002 cached=1 status=ok
+PERF kind=clingo seconds=3.759 cached=0 status=ok
+[ 1h57m54s] SOLVED d0 n1  leaf #10
+SOLUTION seq=11 id=10 new=1 seconds=7074.766 time=2026-12-03T15:01:03Z depth=1 node=1 iteration=0 step=asm sha256=bce641ce405fc1936ffb23609e4efb60cf7e336b93af34099a1aab3eeb7cf1ef
+[ 1h57m57s] STOP   d0 n1  11 realisable assumption degradation(s); guarantee weakening is not needed
+[ 1h58m18s] DONE   original.spectra / violation_trace_0.txt  11 final, 0 intermediate, 1 nodes explored, 1h58m18s
+11 realisable candidate(s) in /out/seaquest_v1_4h/final_specs
+PERFSUM kind=clingo calls=13 cached=0 seconds=49.810
+PERFSUM kind=fastlas calls=12 cached=0 seconds=6805.486
+PERFSUM kind=realisability calls=23 cached=11 seconds=41.232
+PERFCOUNT ogis_asm_candidates=11
+PERFCOUNT ogis_asm_solutions=11
+PERFCOUNT ogis_asm_unrealisable=0
+PERFCOUNT ogis_early_stop=1
+PERFCOUNT ogis_gar_candidates=0
+PERFCOUNT ogis_gar_iterations=0
+PERFCOUNT ogis_gar_solutions=0
+PERFCOUNT ogis_intermediate_realisable=0
+PERFCOUNT ogis_prefer_seconds=0
+PERFCOUNT ogis_solutions_with_changed_guarantees=0
+PERFMEM self_maxrss_mb=1074.8 children_maxrss_mb=5693.4 cgroup_peak_mb=6144.0 jvm_heap_peak_mb=488.6 jvm_old_peak_mb=130.6 jvm_heap_max_mb=4096.0
+Shutting down JVM...
+JVM shutdown initiated...
+JVM shutdown complete.

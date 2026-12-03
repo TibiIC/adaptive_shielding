@@ -1,0 +1,8 @@
+python 3.12.8 torch 2.15.0 sb3 2.9.2 gymnasium 1.4.0 jpype 1.8.1 numpy 2.5.5 pandas 3.1.2 jax 0.12.1 MASA 0.3.13
+openjdk version "25" 2025-09-16
+ltlfilt (spot) 2.16
+clingo version 5.7.1
+a1d39f80536af751
+b9e36ad25ba9f8ee
+artifact image sha256:4499dcf6765cfb2d213b1f31c01717f5674975077ab33aa2870fa1c327291a73 2026-12-02T20:48:18.167259209Z
+c74f3c4

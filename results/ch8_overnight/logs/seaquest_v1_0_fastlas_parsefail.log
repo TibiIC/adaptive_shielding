@@ -1,0 +1,42 @@
+JVM started successfully
+[     0.0s] START  case_study_3 / seaquest_v1 / trace 0  [fastlas (n_runs=10)]
+tau.smlab.syntech.spectragameinput.ErrorsInSpectraException: Couldn't resolve reference to Referrable 'inifaster_rate'.
+Couldn't resolve reference to Referrable 'iniup'.
+Can't compare between numeric and non-numeric: Right side is not numeric
+Can't compare between numeric and non-numeric: Right side is not numeric
+
+	at tau.smlab.syntech.spectragameinput.SpectraInputProviderNoIDE.getSpectraModel(SpectraInputProviderNoIDE.java:144)
+	at tau.smlab.syntech.spectragameinput.SpectraInputProviderNoIDE.getGameInput(SpectraInputProviderNoIDE.java:78)
+	at tau.smlab.syntech.Spectra.cli.SpectraCliTool.main(SpectraCliTool.java:109)
+PERF kind=realisability seconds=8.714 cached=0 status=ok
+E
+======================================================================
+ERROR: test_case_study_3_seaquest_v1_0_syn (tests.test_main.test_case_study_3.TestCaseStudy3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/opt/artifact/code/tests/test_main/test_case_study_3.py", line 138, in test
+    new_spec_strings = self.run_case_study_3_repair(case_study_name, trace_id, is_debug=True)
+  File "/opt/artifact/code/tests/test_main/test_case_study_3.py", line 129, in run_case_study_3_repair
+    repairer.repair_bfs(spec, RepairData(trace, counter_traces=[],
+  File "/opt/artifact/code/main/ogis_repair_orchestrator.py", line 79, in repair_bfs
+    return self.repair_ogis(og_spec, og_data)
+  File "/opt/artifact/code/main/ogis_repair_orchestrator.py", line 86, in repair_ogis
+    self._assert_repair_preconditions(og_spec, og_data)
+  File "/opt/artifact/code/main/bfs_repair_orchestrator.py", line 173, in _assert_repair_preconditions
+    if not self._oracle.is_realisable(spec):
+  File "/opt/artifact/code/spec_repair/components/oracles/spectra_gr1_oracle.py", line 178, in is_realisable
+    raise Exception(output)
+Exception: Using BDD Package: CUDDFactory, Version: CUDD 3.0
+Using BDD Package: CUDDFactory, Version: CUDD 3.0
+Error: Could not prepare game input from Spectra file. Please verify that the file is a valid Spectra specification.
+
+
+----------------------------------------------------------------------
+Ran 1 test in 11.958s
+
+FAILED (errors=1)
+PERFSUM kind=realisability calls=1 cached=0 seconds=8.714
+PERFMEM self_maxrss_mb=579.8 children_maxrss_mb=0.0 cgroup_peak_mb=564.2 jvm_heap_peak_mb=165.7 jvm_old_peak_mb=53.7 jvm_heap_max_mb=4096.0
+Shutting down JVM...
+JVM shutdown initiated...
+JVM shutdown complete.

@@ -1,0 +1,489 @@
+{
+ "spec": "spec_v1_post3",
+ "vars": [
+  "PREV_aux_0",
+  "PREV_aux_0'",
+  "PREV_aux_1",
+  "PREV_aux_1'",
+  "PREV_aux_2",
+  "PREV_aux_2'",
+  "PREV_aux_3",
+  "PREV_aux_3'",
+  "PREV_aux_4",
+  "PREV_aux_4'",
+  "highwater",
+  "highwater'",
+  "methane",
+  "methane'",
+  "pump",
+  "pump'"
+ ],
+ "sys_fields": [
+  "PREV_aux_0",
+  "PREV_aux_1",
+  "PREV_aux_2",
+  "PREV_aux_3",
+  "PREV_aux_4",
+  "pump"
+ ],
+ "assumptions": [
+  {
+   "bdd": "(highwater=false and methane=false)",
+   "kind": "ini",
+   "support": [
+    "highwater",
+    "methane"
+   ],
+   "sys_current": [],
+   "sys_next": []
+  },
+  {
+   "bdd": "(highwater'=true ->  \t(pump=true -> PREV_aux_0=false))",
+   "kind": "safety",
+   "support": [
+    "PREV_aux_0",
+    "highwater'",
+    "pump"
+   ],
+   "sys_current": [
+    "PREV_aux_0",
+    "pump"
+   ],
+   "sys_next": []
+  },
+  {
+   "bdd": "(highwater=true ->  \t(highwater'=true -> methane=false))",
+   "kind": "safety",
+   "support": [
+    "highwater",
+    "highwater'",
+    "methane"
+   ],
+   "sys_current": [],
+   "sys_next": []
+  },
+  {
+   "bdd": "(highwater=true ->  \t(methane=true -> methane'=true))",
+   "kind": "safety",
+   "support": [
+    "highwater",
+    "methane",
+    "methane'"
+   ],
+   "sys_current": [],
+   "sys_next": []
+  },
+  {
+   "bdd": "(highwater=true ->  \t(methane=true -> PREV_aux_1=false))",
+   "kind": "safety",
+   "support": [
+    "PREV_aux_1",
+    "highwater",
+    "methane"
+   ],
+   "sys_current": [
+    "PREV_aux_1"
+   ],
+   "sys_next": []
+  },
+  {
+   "bdd": "TRUE",
+   "kind": "safety",
+   "support": [],
+   "sys_current": [],
+   "sys_next": []
+  },
+  {
+   "bdd": "(highwater=true ->  \t(methane=true -> PREV_aux_2=false))",
+   "kind": "safety",
+   "support": [
+    "PREV_aux_2",
+    "highwater",
+    "methane"
+   ],
+   "sys_current": [
+    "PREV_aux_2"
+   ],
+   "sys_next": []
+  },
+  {
+   "bdd": "(highwater=true ->  \t(methane=true -> PREV_aux_0=false))",
+   "kind": "safety",
+   "support": [
+    "PREV_aux_0",
+    "highwater",
+    "methane"
+   ],
+   "sys_current": [
+    "PREV_aux_0"
+   ],
+   "sys_next": []
+  },
+  {
+   "bdd": "(highwater=true ->  \t(methane=true -> pump=true))",
+   "kind": "safety",
+   "support": [
+    "highwater",
+    "methane",
+    "pump"
+   ],
+   "sys_current": [
+    "pump"
+   ],
+   "sys_next": []
+  },
+  {
+   "bdd": "(highwater=true ->  \t(methane=true -> PREV_aux_3=true))",
+   "kind": "safety",
+   "support": [
+    "PREV_aux_3",
+    "highwater",
+    "methane"
+   ],
+   "sys_current": [
+    "PREV_aux_3"
+   ],
+   "sys_next": []
+  },
+  {
+   "bdd": "(highwater=true ->  \t(methane=true -> PREV_aux_4=true))",
+   "kind": "safety",
+   "support": [
+    "PREV_aux_4",
+    "highwater",
+    "methane"
+   ],
+   "sys_current": [
+    "PREV_aux_4"
+   ],
+   "sys_next": []
+  },
+  {
+   "bdd": "(highwater=true -> methane=false)",
+   "kind": "justice",
+   "support": [
+    "highwater",
+    "methane"
+   ],
+   "sys_current": [],
+   "sys_next": []
+  }
+ ],
+ "rho_e_satisfiable_from_HM_pump_false": false,
+ "rho_e_satisfiable_from_HM_pump_true": true,
+ "realizable": true,
+ "aux_fields": [
+  "PREV_aux_0",
+  "PREV_aux_1",
+  "PREV_aux_2",
+  "PREV_aux_3",
+  "PREV_aux_4"
+ ],
+ "aux_definitions": {
+  "PREV_aux_0": {
+   "support": [
+    "PREV_aux_0'",
+    "pump"
+   ],
+   "bdd": "(pump=false -> PREV_aux_0'=false) and\n(pump=true -> PREV_aux_0'=true)"
+  },
+  "PREV_aux_1": {
+   "support": [
+    "PREV_aux_1'",
+    "methane"
+   ],
+   "bdd": "(methane=false -> PREV_aux_1'=false) and\n(methane=true -> PREV_aux_1'=true)"
+  },
+  "PREV_aux_2": {
+   "support": [
+    "PREV_aux_2'",
+    "highwater"
+   ],
+   "bdd": "(highwater=false -> PREV_aux_2'=false) and\n(highwater=true -> PREV_aux_2'=true)"
+  },
+  "PREV_aux_3": {
+   "support": [
+    "PREV_aux_3'",
+    "methane"
+   ],
+   "bdd": "(methane=false -> PREV_aux_3'=true) and\n(methane=true -> PREV_aux_3'=false)"
+  },
+  "PREV_aux_4": {
+   "support": [
+    "PREV_aux_4'",
+    "highwater"
+   ],
+   "bdd": "(highwater=false -> PREV_aux_4'=true) and\n(highwater=true -> PREV_aux_4'=false)"
+  }
+ },
+ "trace_states": [
+  {
+   "t": 0,
+   "state": {
+    "highwater": "false",
+    "methane": "false",
+    "pump": "false"
+   },
+   "aux": {
+    "PREV_aux_0": "false",
+    "PREV_aux_1": "false",
+    "PREV_aux_2": "false",
+    "PREV_aux_3": "false",
+    "PREV_aux_4": "false"
+   },
+   "in_W": true,
+   "rho_e_has_successor": true,
+   "env_moves": [
+    {
+     "h'": "false",
+     "m'": "false",
+     "winning_pump'": [
+      "false",
+      "true"
+     ]
+    },
+    {
+     "h'": "false",
+     "m'": "true",
+     "winning_pump'": [
+      "false",
+      "true"
+     ]
+    },
+    {
+     "h'": "true",
+     "m'": "false",
+     "winning_pump'": [
+      "false",
+      "true"
+     ]
+    },
+    {
+     "h'": "true",
+     "m'": "true",
+     "winning_pump'": [
+      "false"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 1,
+   "state": {
+    "highwater": "false",
+    "methane": "false",
+    "pump": "false"
+   },
+   "aux": {
+    "PREV_aux_0": "false",
+    "PREV_aux_1": "false",
+    "PREV_aux_2": "false",
+    "PREV_aux_3": "true",
+    "PREV_aux_4": "true"
+   },
+   "in_W": true,
+   "rho_e_has_successor": true,
+   "env_moves": [
+    {
+     "h'": "false",
+     "m'": "false",
+     "winning_pump'": [
+      "false",
+      "true"
+     ]
+    },
+    {
+     "h'": "false",
+     "m'": "true",
+     "winning_pump'": [
+      "false",
+      "true"
+     ]
+    },
+    {
+     "h'": "true",
+     "m'": "false",
+     "winning_pump'": [
+      "false",
+      "true"
+     ]
+    },
+    {
+     "h'": "true",
+     "m'": "true",
+     "winning_pump'": [
+      "false"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 2,
+   "state": {
+    "highwater": "true",
+    "methane": "true",
+    "pump": "true"
+   },
+   "aux": {
+    "PREV_aux_0": "false",
+    "PREV_aux_1": "false",
+    "PREV_aux_2": "false",
+    "PREV_aux_3": "true",
+    "PREV_aux_4": "true"
+   },
+   "in_W": false,
+   "rho_e_has_successor": true,
+   "env_moves": [
+    {
+     "h'": "false",
+     "m'": "true",
+     "winning_pump'": []
+    }
+   ]
+  },
+  {
+   "t": 3,
+   "state": {
+    "highwater": "false",
+    "methane": "true",
+    "pump": "false"
+   },
+   "aux": {
+    "PREV_aux_0": "true",
+    "PREV_aux_1": "true",
+    "PREV_aux_2": "true",
+    "PREV_aux_3": "false",
+    "PREV_aux_4": "false"
+   },
+   "in_W": true,
+   "rho_e_has_successor": true,
+   "env_moves": [
+    {
+     "h'": "false",
+     "m'": "false",
+     "winning_pump'": [
+      "false"
+     ]
+    },
+    {
+     "h'": "false",
+     "m'": "true",
+     "winning_pump'": [
+      "false"
+     ]
+    },
+    {
+     "h'": "true",
+     "m'": "false",
+     "winning_pump'": [
+      "false"
+     ]
+    },
+    {
+     "h'": "true",
+     "m'": "true",
+     "winning_pump'": [
+      "false"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 4,
+   "state": {
+    "highwater": "false",
+    "methane": "true",
+    "pump": "false"
+   },
+   "aux": {
+    "PREV_aux_0": "false",
+    "PREV_aux_1": "true",
+    "PREV_aux_2": "false",
+    "PREV_aux_3": "false",
+    "PREV_aux_4": "true"
+   },
+   "in_W": true,
+   "rho_e_has_successor": true,
+   "env_moves": [
+    {
+     "h'": "false",
+     "m'": "false",
+     "winning_pump'": [
+      "false"
+     ]
+    },
+    {
+     "h'": "false",
+     "m'": "true",
+     "winning_pump'": [
+      "false"
+     ]
+    },
+    {
+     "h'": "true",
+     "m'": "false",
+     "winning_pump'": [
+      "false"
+     ]
+    },
+    {
+     "h'": "true",
+     "m'": "true",
+     "winning_pump'": [
+      "false"
+     ]
+    }
+   ]
+  },
+  {
+   "t": 5,
+   "state": {
+    "highwater": "false",
+    "methane": "false",
+    "pump": "false"
+   },
+   "aux": {
+    "PREV_aux_0": "false",
+    "PREV_aux_1": "true",
+    "PREV_aux_2": "false",
+    "PREV_aux_3": "false",
+    "PREV_aux_4": "true"
+   },
+   "in_W": true,
+   "rho_e_has_successor": true,
+   "env_moves": [
+    {
+     "h'": "false",
+     "m'": "false",
+     "winning_pump'": [
+      "false",
+      "true"
+     ]
+    },
+    {
+     "h'": "false",
+     "m'": "true",
+     "winning_pump'": [
+      "false",
+      "true"
+     ]
+    },
+    {
+     "h'": "true",
+     "m'": "false",
+     "winning_pump'": [
+      "false",
+      "true"
+     ]
+    },
+    {
+     "h'": "true",
+     "m'": "true",
+     "winning_pump'": [
+      "false"
+     ]
+    }
+   ]
+  }
+ ]
+}

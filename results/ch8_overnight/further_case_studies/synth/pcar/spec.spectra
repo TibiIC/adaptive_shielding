@@ -1,0 +1,53 @@
+module PCar
+
+env boolean obstacle_clear;
+env boolean obstacle_blocked;
+env boolean sideSense_clear;
+env boolean sideSense_p_o;
+sys boolean throttle_fwd;
+sys boolean throttle_bwd;
+sys boolean steer_right;
+sys boolean steer_left;
+
+guarantee -- unnamed_guarantee_1
+	G(obstacle_blocked->(!(throttle_fwd)));
+
+guarantee -- unnamed_guarantee_2
+	G(((obstacle_clear)&(sideSense_clear))->((!steer_right & !steer_left)));
+
+guarantee -- unnamed_guarantee_3
+	GF((throttle_fwd)&((!steer_right & !steer_left)));
+
+assumption -- unnamed_assumption_1
+	G((throttle_bwd)->next(obstacle_clear));
+
+assumption -- unnamed_assumption_2
+	pRespondsToS((((throttle_fwd)&((!steer_right & !steer_left))&((!sideSense_clear & !sideSense_p_o)))), (sideSense_clear));
+
+assumption -- obstacle_mutual_exclusion
+	G(!(obstacle_clear&obstacle_blocked));
+
+assumption -- sideSense_mutual_exclusion
+	G(!(sideSense_clear&sideSense_p_o));
+
+guarantee -- throttle_mutual_exclusion
+	G(!(throttle_fwd&throttle_bwd));
+
+guarantee -- steer_mutual_exclusion
+	G(!(steer_right&steer_left));
+
+pattern pRespondsToS(s, p) {
+  var { S0, S1} state;
+
+  // initial assignments: initial state
+  ini state=S0;
+
+  // safety this and next state
+  alw ((state=S0 & ((!s) | (s & p)) & next(state=S0)) |
+  (state=S0 & (s & !p) & next(state=S1)) |
+  (state=S1 & (p) & next(state=S0)) |
+  (state=S1 & (!p) & next(state=S1)));
+
+  // equivalence of satisfaction
+  alwEv (state=S0);
+}

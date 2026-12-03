@@ -1,0 +1,52 @@
+module Minepump
+
+env boolean highwater;
+env boolean methane;
+sys boolean pump;
+
+
+assumption -- initial_assumption
+	(highwater=false&methane=false);
+
+assumption -- assumption1_1
+	G(((PREV(pump=true)&pump=true)->next(highwater=false)));
+
+assumption -- assumption2_1_0
+	G((next(highwater=true)->(highwater=false|methane=false)));
+
+assumption -- assumption2_1_1
+	G((next(methane=false)->(highwater=false|methane=false)));
+
+assumption -- assumption2_1_2
+	alw((PREV(methane=true)->(highwater=false|methane=false)));
+
+assumption -- assumption2_1_3
+	alw((highwater=false->(highwater=false|methane=false)));
+
+assumption -- assumption2_1_4
+	alw((PREV(highwater=true)->(highwater=false|methane=false)));
+
+assumption -- assumption2_1_5
+	G((PREV(pump=true)->(highwater=false|methane=false)));
+
+assumption -- assumption2_1_6
+	G((pump=false->(highwater=false|methane=false)));
+
+assumption -- assumption2_1_7
+	alw(((highwater=false|methane=false)|PREV(methane=false)));
+
+assumption -- assumption2_1_8
+	alw(((highwater=false|methane=false)|PREV(highwater=false)));
+
+assumption -- assumption2_1_9
+	GF((highwater=false|methane=false));
+
+guarantee -- initial_guarantee
+	pump=false;
+
+guarantee -- guarantee1_1
+	G((highwater=true->next(pump=true)));
+
+guarantee -- guarantee2_1
+	G((methane=true->next(pump=false)));
+

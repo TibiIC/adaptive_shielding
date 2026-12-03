@@ -1,0 +1,287 @@
+JVM started successfully
+[     0.0s] START  case_study_3 / mp_v1 / trace 0  [fastlas (n_runs=10)]
+PERF kind=realisability seconds=4.272 cached=0 status=ok
+PERF kind=clingo seconds=0.179 cached=0 status=ok
+[     5.2s] NODE   d0 n1  ASM   queue 0
+PERF kind=clingo seconds=0.177 cached=0 status=ok
+ILPTASK start depth=0 kind=con epoch=1796261570.3
+PERF kind=fastlas seconds=2.781 cached=0 status=ok
+PERF kind=fastlas seconds=2.801 cached=0 status=ok
+PERF kind=fastlas seconds=3.023 cached=0 status=ok
+PERF kind=fastlas seconds=2.963 cached=0 status=ok
+PERF kind=fastlas seconds=2.898 cached=0 status=ok
+PERF kind=fastlas seconds=3.790 cached=0 status=ok
+PERF kind=fastlas seconds=2.932 cached=0 status=ok
+PERF kind=fastlas seconds=3.105 cached=0 status=ok
+PERF kind=fastlas seconds=3.180 cached=0 status=ok
+PERF kind=fastlas seconds=3.125 cached=0 status=ok
+ILPTASK end depth=0 kind=con epoch=1796261601.1 seconds=30.653 solutions=10 status=ok
+ILPTASK start depth=0 kind=ant epoch=1796261601.1
+PERF kind=fastlas seconds=5.194 cached=0 status=ok
+PERF kind=fastlas seconds=5.209 cached=0 status=ok
+PERF kind=fastlas seconds=5.008 cached=0 status=ok
+PERF kind=fastlas seconds=4.629 cached=0 status=ok
+PERF kind=fastlas seconds=5.138 cached=0 status=ok
+PERF kind=fastlas seconds=4.765 cached=0 status=ok
+PERF kind=fastlas seconds=4.762 cached=0 status=ok
+PERF kind=fastlas seconds=4.719 cached=0 status=ok
+PERF kind=fastlas seconds=4.831 cached=0 status=ok
+PERF kind=fastlas seconds=5.835 cached=0 status=ok
+ILPTASK end depth=0 kind=ant epoch=1796261651.3 seconds=50.189 solutions=10 status=ok
+ILPTASK start depth=0 kind=ev epoch=1796261651.3
+PERF kind=fastlas seconds=1.818 cached=0 status=ok
+ILPTASK end depth=0 kind=ev epoch=1796261653.1 seconds=1.873 solutions=1 status=ok
+[    1m28s] LEARN  d0 n1  21 candidate(s)  (1m23s)
+PERF kind=realisability seconds=0.283 cached=0 status=ok
+Could not render ./test_files/out/case_study_3/mp_v1_trace0_fastlas_ogis_2026-12-03/graph.png (ImportError: requires pygraphviz http://pygraphviz.github.io/); graph.pkl is still written.
+[    1m28s] UNREAL d0 n1  spec #0 unrealisable
+PERF kind=realisability seconds=0.105 cached=0 status=ok
+[    1m29s] UNREAL d0 n1  spec #1 unrealisable
+PERF kind=realisability seconds=0.073 cached=0 status=ok
+[    1m29s] UNREAL d0 n1  spec #2 unrealisable
+PERF kind=realisability seconds=0.081 cached=0 status=ok
+[    1m29s] UNREAL d0 n1  spec #3 unrealisable
+PERF kind=realisability seconds=0.097 cached=0 status=ok
+[    1m30s] UNREAL d0 n1  spec #4 unrealisable
+PERF kind=realisability seconds=0.055 cached=0 status=ok
+[    1m30s] UNREAL d0 n1  spec #5 unrealisable
+PERF kind=realisability seconds=0.088 cached=0 status=ok
+[    1m30s] UNREAL d0 n1  spec #6 unrealisable
+PERF kind=realisability seconds=0.059 cached=0 status=ok
+[    1m30s] UNREAL d0 n1  spec #7 unrealisable
+PERF kind=realisability seconds=0.106 cached=0 status=ok
+[    1m30s] UNREAL d0 n1  spec #8 unrealisable
+PERF kind=realisability seconds=0.048 cached=0 status=ok
+[    1m31s] UNREAL d0 n1  spec #9 unrealisable
+PERF kind=realisability seconds=0.055 cached=0 status=ok
+[    1m31s] UNREAL d0 n1  spec #10 unrealisable
+PERF kind=realisability seconds=0.079 cached=0 status=ok
+[    1m32s] UNREAL d0 n1  spec #11 unrealisable
+PERF kind=realisability seconds=0.049 cached=0 status=ok
+[    1m32s] UNREAL d0 n1  spec #12 unrealisable
+PERF kind=realisability seconds=0.056 cached=0 status=ok
+[    1m32s] UNREAL d0 n1  spec #13 unrealisable
+PERF kind=realisability seconds=0.046 cached=0 status=ok
+[    1m32s] UNREAL d0 n1  spec #14 unrealisable
+PERF kind=realisability seconds=0.034 cached=0 status=ok
+[    1m33s] UNREAL d0 n1  spec #15 unrealisable
+PERF kind=realisability seconds=0.031 cached=0 status=ok
+[    1m33s] UNREAL d0 n1  spec #16 unrealisable
+PERF kind=realisability seconds=0.039 cached=0 status=ok
+[    1m33s] UNREAL d0 n1  spec #17 unrealisable
+PERF kind=realisability seconds=0.028 cached=0 status=ok
+[    1m34s] UNREAL d0 n1  spec #18 unrealisable
+PERF kind=realisability seconds=0.030 cached=0 status=ok
+[    1m34s] UNREAL d0 n1  spec #19 unrealisable
+PERF kind=realisability seconds=0.037 cached=0 status=ok
+[    1m34s] UNREAL d0 n1  spec #20 unrealisable
+PERF kind=ltl_equivalence seconds=0.117 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.102 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.068 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.072 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.076 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.065 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.068 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.090 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.067 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.074 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.071 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.074 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.075 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.090 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.085 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.085 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.072 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.071 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.087 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.078 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.072 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.078 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.075 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.063 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.110 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.075 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.092 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.072 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.085 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.093 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.075 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.123 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.095 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.103 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.127 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.124 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.091 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.137 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.083 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.083 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.069 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.092 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.086 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.074 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.079 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.091 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.086 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.095 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.074 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.075 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.079 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.091 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.077 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.076 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.072 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.098 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.087 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.073 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.072 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.081 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.073 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.088 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.079 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.076 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.077 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.092 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.088 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.126 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.075 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.065 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.125 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.081 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.102 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.090 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.075 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.154 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.112 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.086 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.068 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.109 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.067 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.077 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.079 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.084 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.119 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.093 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.102 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.100 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.095 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.095 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.079 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.081 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.079 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.098 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.073 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.077 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.066 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.069 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.092 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.116 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.096 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.096 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.082 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.064 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.077 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.107 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.118 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.100 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.072 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.145 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.142 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.116 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.109 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.108 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.082 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.094 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.083 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.080 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.089 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.085 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.105 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.087 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.072 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.084 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.110 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.096 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.084 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.105 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.071 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.070 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.064 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.090 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.081 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.087 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.136 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.102 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.082 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.077 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.092 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.080 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.077 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.090 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.076 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.080 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.134 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.082 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.103 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.108 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.102 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.102 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.090 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.086 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.108 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.092 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.102 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.079 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.106 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.083 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.079 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.092 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.086 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.090 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.075 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.096 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.099 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.097 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.089 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.092 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.078 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.084 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.090 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.078 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.103 cached=0 status=ok
+PERF kind=ltl_equivalence seconds=0.129 cached=0 status=ok
+[    1m51s] PREFER d0 n1  from 21 unrealisable candidate(s)  (16.9s)
+PERF kind=counter_strategy seconds=0.180 cached=0 status=ok
+PERF kind=realisability seconds=0.000 cached=1 status=ok
+PERF kind=clingo seconds=0.142 cached=0 status=ok
+[    1m52s] SOLVED d0 n1  leaf #0
+SOLUTION seq=1 id=0 new=1 seconds=112.593 time=2026-12-03T01:34:37Z depth=1 node=1 iteration=0 step=asm sha256=a48e391dda172f74327e86869665d6b0a0e5b0f94a3a71e9b0e207b6963ff86c
+[    1m52s] LIMIT  d0 n1  unresolved branches: 1x the merged intermediate specification is realisable
+[    1m52s] DONE   case_study_3 / mp_v1 / trace 0  1 final, 21 intermediate, 1 nodes explored, 1m52s
+Could not render ./test_files/out/case_study_3/mp_v1_trace0_fastlas_ogis_2026-12-03/graph.png (ImportError: requires pygraphviz http://pygraphviz.github.io/); graph.pkl is still written.
+mp_v1 trace 0: 1 repaired spec(s)
+.
+----------------------------------------------------------------------
+Ran 1 test in 112.999s
+
+OK
+PERFSUM kind=clingo calls=3 cached=0 seconds=0.497
+PERFSUM kind=counter_strategy calls=1 cached=0 seconds=0.180
+PERFSUM kind=fastlas calls=21 cached=0 seconds=82.507
+PERFSUM kind=ltl_equivalence calls=174 cached=0 seconds=15.526
+PERFSUM kind=realisability calls=23 cached=1 seconds=5.751
+PERFCOUNT ogis_asm_candidates=21
+PERFCOUNT ogis_asm_solutions=0
+PERFCOUNT ogis_asm_unrealisable=21
+PERFCOUNT ogis_early_stop=0
+PERFCOUNT ogis_gar_candidates=0
+PERFCOUNT ogis_gar_iterations=0
+PERFCOUNT ogis_gar_solutions=0
+PERFCOUNT ogis_intermediate_realisable=1
+PERFCOUNT ogis_prefer_ltl_equivalence_calls=174
+PERFCOUNT ogis_prefer_ltl_equivalence_seconds=15.526
+PERFCOUNT ogis_prefer_seconds=16.960
+PERFCOUNT ogis_solutions_with_changed_guarantees=0
+PERFMEM self_maxrss_mb=501.9 children_maxrss_mb=419.8 cgroup_peak_mb=738.8 jvm_heap_peak_mb=96.5 jvm_old_peak_mb=64.5 jvm_heap_max_mb=4096.0
+Shutting down JVM...
+JVM shutdown initiated...
+JVM shutdown complete.

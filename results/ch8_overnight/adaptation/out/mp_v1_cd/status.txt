@@ -1,0 +1,11 @@
+case study : original.spectra / violation_trace_0.txt
+learner    : fastlas (n_runs=10)
+started    : 2026-12-03 15:08:41
+elapsed    : 1m22s
+depth      : 0
+node       : 1 (queue 0, 1 explored)
+phase      : done
+in phase   : 5.4s
+solutions  : 1 final, 20 intermediate
+updated    : 15:10:03
+memory     : self_maxrss_mb=488.7 children_maxrss_mb=393.2 cgroup_peak_mb=702.5 jvm_heap_peak_mb=118.4 jvm_old_peak_mb=48.4 jvm_heap_max_mb=4096.0

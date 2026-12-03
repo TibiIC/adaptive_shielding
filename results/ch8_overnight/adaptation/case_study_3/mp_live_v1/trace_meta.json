@@ -1,0 +1,72 @@
+{
+ "post": 3,
+ "violations": 1,
+ "from_spec": "live_0",
+ "kind": "a2",
+ "v1": true,
+ "v2": false,
+ "env_seed": 119,
+ "states": 6,
+ "trace": [
+  [
+   {
+    "highwater": "false",
+    "methane": "false"
+   },
+   {
+    "pump": "false",
+    "flag": "false"
+   }
+  ],
+  [
+   {
+    "highwater": "false",
+    "methane": "false"
+   },
+   {
+    "pump": "false",
+    "flag": "false"
+   }
+  ],
+  [
+   {
+    "highwater": "true",
+    "methane": "true"
+   },
+   {
+    "pump": "true",
+    "flag": "false"
+   }
+  ],
+  [
+   {
+    "highwater": "false",
+    "methane": "true"
+   },
+   {
+    "pump": "false",
+    "flag": "false"
+   }
+  ],
+  [
+   {
+    "highwater": "false",
+    "methane": "true"
+   },
+   {
+    "pump": "false",
+    "flag": "false"
+   }
+  ],
+  [
+   {
+    "highwater": "false",
+    "methane": "false"
+   },
+   {
+    "pump": "false",
+    "flag": "false"
+   }
+  ]
+ ]
+}

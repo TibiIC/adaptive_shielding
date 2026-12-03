@@ -1,0 +1,8 @@
+t=0 trace hmp legal pump ['false', 'true'] recorded pump=false legal
+t=1 trace hmp legal pump ['false', 'true'] recorded pump=false legal
+t=2 trace HMP legal pump ['false'] recorded pump=true NOT legal -> replay commits pump=false
+t=3 trace hMp legal pump [] recorded pump=false NOT legal -> replay commits pump=none
+after replay, next input {'highwater': 'false', 'methane': 'false'} legal: []
+after replay, next input {'highwater': 'true', 'methane': 'false'} legal: []
+after replay, next input {'highwater': 'false', 'methane': 'true'} legal: []
+after replay, next input {'highwater': 'true', 'methane': 'true'} legal: []

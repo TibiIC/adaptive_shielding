@@ -1,0 +1,155 @@
+JVM started successfully
+[     0.0s] START  case_study_3 / mp_v1old_v2 / trace 0  [fastlas (n_runs=10)]
+PERF kind=realisability seconds=5.813 cached=0 status=ok
+PERF kind=clingo seconds=0.214 cached=0 status=ok
+[     6.7s] NODE   d0 n1  ASM   queue 0
+PERF kind=clingo seconds=0.296 cached=0 status=ok
+ILPTASK start depth=0 kind=con epoch=1796263347.3
+PERF kind=fastlas seconds=3.419 cached=0 status=ok
+PERF kind=fastlas seconds=3.425 cached=0 status=ok
+PERF kind=fastlas seconds=3.134 cached=0 status=ok
+PERF kind=fastlas seconds=3.332 cached=0 status=ok
+PERF kind=fastlas seconds=3.602 cached=0 status=ok
+PERF kind=fastlas seconds=3.199 cached=0 status=ok
+PERF kind=fastlas seconds=2.991 cached=0 status=ok
+PERF kind=fastlas seconds=3.041 cached=0 status=ok
+PERF kind=fastlas seconds=2.990 cached=0 status=ok
+PERF kind=fastlas seconds=3.141 cached=0 status=ok
+ILPTASK end depth=0 kind=con epoch=1796263379.6 seconds=32.348 solutions=10 status=ok
+ILPTASK start depth=0 kind=ant epoch=1796263379.6
+PERF kind=fastlas seconds=66.006 cached=0 status=ok
+PERF kind=fastlas seconds=65.447 cached=0 status=ok
+PERF kind=fastlas seconds=60.635 cached=0 status=ok
+PERF kind=fastlas seconds=63.198 cached=0 status=ok
+PERF kind=fastlas seconds=60.670 cached=0 status=ok
+PERF kind=fastlas seconds=68.934 cached=0 status=ok
+PERF kind=fastlas seconds=66.219 cached=0 status=ok
+PERF kind=fastlas seconds=65.615 cached=0 status=ok
+PERF kind=fastlas seconds=61.377 cached=0 status=ok
+ILPTASK end depth=0 kind=ant epoch=1796263957.8 seconds=578.180 solutions=8 status=ok
+ILPTASK start depth=0 kind=ev epoch=1796263957.8
+PERF kind=fastlas seconds=1.268 cached=0 status=ok
+ILPTASK end depth=0 kind=ev epoch=1796263959.1 seconds=1.296 solutions=1 status=ok
+[   10m19s] LEARN  d0 n1  19 candidate(s)  (10m12s)
+PERF kind=realisability seconds=0.118 cached=0 status=ok
+PERF kind=realisability seconds=0.000 cached=1 status=ok
+PERF kind=clingo seconds=0.119 cached=0 status=ok
+Could not render ./test_files/out/case_study_3/mp_v1old_v2_trace0_fastlas_ogis_2026-12-03/graph.png (ImportError: requires pygraphviz http://pygraphviz.github.io/); graph.pkl is still written.
+[   10m19s] SOLVED d0 n1  leaf #0
+SOLUTION seq=1 id=0 new=1 seconds=619.684 time=2026-12-03T02:12:39Z depth=1 node=1 iteration=0 step=asm sha256=d61ac5f049bb81d0ff72377ce79541dcdd355f60d0b5cbbff4f921df3ff4b5fa
+PERF kind=realisability seconds=0.086 cached=0 status=ok
+PERF kind=realisability seconds=0.000 cached=1 status=ok
+PERF kind=clingo seconds=0.105 cached=0 status=ok
+[   10m19s] SOLVED d0 n1  leaf #1
+SOLUTION seq=2 id=1 new=1 seconds=620.008 time=2026-12-03T02:12:40Z depth=1 node=1 iteration=0 step=asm sha256=766e0061db49a51ef8e79ac95cc51683a3fd671c576b3166b075ed24115460c2
+PERF kind=realisability seconds=0.073 cached=0 status=ok
+PERF kind=realisability seconds=0.000 cached=1 status=ok
+PERF kind=clingo seconds=0.113 cached=0 status=ok
+[   10m20s] SOLVED d0 n1  leaf #2
+SOLUTION seq=3 id=2 new=1 seconds=620.974 time=2026-12-03T02:12:41Z depth=1 node=1 iteration=0 step=asm sha256=da35b3f2ebbab2d4c53860bcd23b8996409e9d5229766d2040f2ec15b680140f
+PERF kind=realisability seconds=0.076 cached=0 status=ok
+PERF kind=realisability seconds=0.000 cached=1 status=ok
+PERF kind=clingo seconds=0.128 cached=0 status=ok
+[   10m21s] SOLVED d0 n1  leaf #3
+SOLUTION seq=4 id=3 new=1 seconds=621.370 time=2026-12-03T02:12:41Z depth=1 node=1 iteration=0 step=asm sha256=c972f4a02ddd61f3c81e39a58e9e4bc6413a59642672a4380132a2eac5c5045e
+PERF kind=realisability seconds=0.062 cached=0 status=ok
+PERF kind=realisability seconds=0.000 cached=1 status=ok
+PERF kind=clingo seconds=0.114 cached=0 status=ok
+[   10m21s] SOLVED d0 n1  leaf #4
+SOLUTION seq=5 id=4 new=1 seconds=621.836 time=2026-12-03T02:12:41Z depth=1 node=1 iteration=0 step=asm sha256=8d93a0f93a770822cd57405912d22175297393969a0135f898fcdc81f0dccb8e
+PERF kind=realisability seconds=0.035 cached=0 status=ok
+PERF kind=realisability seconds=0.000 cached=1 status=ok
+PERF kind=clingo seconds=0.107 cached=0 status=ok
+[   10m22s] SOLVED d0 n1  leaf #5
+SOLUTION seq=6 id=5 new=1 seconds=622.157 time=2026-12-03T02:12:42Z depth=1 node=1 iteration=0 step=asm sha256=e3cbe6df8a2f052bb45eb926524c916db16b7fc6309d41f6a4fd98e786ba63a3
+PERF kind=realisability seconds=0.031 cached=0 status=ok
+PERF kind=realisability seconds=0.000 cached=1 status=ok
+PERF kind=clingo seconds=0.121 cached=0 status=ok
+[   10m22s] SOLVED d0 n1  leaf #6
+SOLUTION seq=7 id=6 new=1 seconds=622.424 time=2026-12-03T02:12:42Z depth=1 node=1 iteration=0 step=asm sha256=79d3ac52ed93c7bae371d6e1450d50ceb4a9c09f8848495e9acceab9b23339ac
+PERF kind=realisability seconds=0.031 cached=0 status=ok
+PERF kind=realisability seconds=0.000 cached=1 status=ok
+PERF kind=clingo seconds=0.104 cached=0 status=ok
+[   10m23s] SOLVED d0 n1  leaf #7
+SOLUTION seq=8 id=7 new=1 seconds=623.063 time=2026-12-03T02:12:43Z depth=1 node=1 iteration=0 step=asm sha256=dc71e85168c31788b053e3bc6dcab203f0df05bd10a812505d6cebaed4a0c78a
+PERF kind=realisability seconds=0.073 cached=0 status=ok
+PERF kind=realisability seconds=0.000 cached=1 status=ok
+PERF kind=clingo seconds=0.111 cached=0 status=ok
+[   10m23s] SOLVED d0 n1  leaf #8
+SOLUTION seq=9 id=8 new=1 seconds=623.495 time=2026-12-03T02:12:43Z depth=1 node=1 iteration=0 step=asm sha256=116f43e76da57864358646d25e4da4dd4e2140fa405089c17ba129a772abf152
+PERF kind=realisability seconds=0.038 cached=0 status=ok
+PERF kind=realisability seconds=0.000 cached=1 status=ok
+PERF kind=clingo seconds=0.107 cached=0 status=ok
+[   10m23s] SOLVED d0 n1  leaf #9
+SOLUTION seq=10 id=9 new=1 seconds=623.837 time=2026-12-03T02:12:43Z depth=1 node=1 iteration=0 step=asm sha256=300050fd6af13a7809ec0eed598a6848aa9372f75840cb48db1fae9d8c8ce375
+PERF kind=realisability seconds=0.051 cached=0 status=ok
+PERF kind=realisability seconds=0.000 cached=1 status=ok
+PERF kind=clingo seconds=0.113 cached=0 status=ok
+[   10m24s] SOLVED d0 n1  leaf #10
+SOLUTION seq=11 id=10 new=1 seconds=624.161 time=2026-12-03T02:12:44Z depth=1 node=1 iteration=0 step=asm sha256=ee22b7489318039e1fd426f6efde63bd248e56deb599ea13b097a195dcd8b781
+PERF kind=realisability seconds=0.045 cached=0 status=ok
+PERF kind=realisability seconds=0.000 cached=1 status=ok
+PERF kind=clingo seconds=0.102 cached=0 status=ok
+[   10m24s] SOLVED d0 n1  leaf #11
+SOLUTION seq=12 id=11 new=1 seconds=624.388 time=2026-12-03T02:12:44Z depth=1 node=1 iteration=0 step=asm sha256=f3f59e5891c099e0d37927878276ba452bc33548c20dae84af3db902ec284640
+PERF kind=realisability seconds=0.037 cached=0 status=ok
+PERF kind=realisability seconds=0.000 cached=1 status=ok
+PERF kind=clingo seconds=0.105 cached=0 status=ok
+[   10m24s] SOLVED d0 n1  leaf #12
+SOLUTION seq=13 id=12 new=1 seconds=624.649 time=2026-12-03T02:12:44Z depth=1 node=1 iteration=0 step=asm sha256=079c30e90a630c725f81abb307044e0c69ad2b1ba0426afb94d75c93ea8e38d7
+PERF kind=realisability seconds=0.048 cached=0 status=ok
+PERF kind=realisability seconds=0.000 cached=1 status=ok
+PERF kind=clingo seconds=0.155 cached=0 status=ok
+[   10m25s] SOLVED d0 n1  leaf #13
+SOLUTION seq=14 id=13 new=1 seconds=625.561 time=2026-12-03T02:12:45Z depth=1 node=1 iteration=0 step=asm sha256=40b9cc58acd0a7ac33fbae2145aa437fbe7dda1b7c95065b3261ad3d7fb4675a
+PERF kind=realisability seconds=0.070 cached=0 status=ok
+PERF kind=realisability seconds=0.000 cached=1 status=ok
+PERF kind=clingo seconds=0.117 cached=0 status=ok
+[   10m25s] SOLVED d0 n1  leaf #14
+SOLUTION seq=15 id=14 new=1 seconds=625.893 time=2026-12-03T02:12:46Z depth=1 node=1 iteration=0 step=asm sha256=85e083688f00cf024d7ee65c6589bf605db0267278e40b274dfd0284bb1653dd
+PERF kind=realisability seconds=0.049 cached=0 status=ok
+PERF kind=realisability seconds=0.000 cached=1 status=ok
+PERF kind=clingo seconds=0.146 cached=0 status=ok
+[   10m26s] SOLVED d0 n1  leaf #15
+SOLUTION seq=16 id=15 new=1 seconds=627.018 time=2026-12-03T02:12:47Z depth=1 node=1 iteration=0 step=asm sha256=98f755c4e4de9dc2d82e545404f44f6b2fb6df6faa7ec8770b4ee62be56e83de
+PERF kind=realisability seconds=0.046 cached=0 status=ok
+PERF kind=realisability seconds=0.000 cached=1 status=ok
+PERF kind=clingo seconds=0.111 cached=0 status=ok
+[   10m27s] SOLVED d0 n1  leaf #16
+SOLUTION seq=17 id=16 new=1 seconds=627.460 time=2026-12-03T02:12:47Z depth=1 node=1 iteration=0 step=asm sha256=669352a62b6383e3673cb5615b04ce50e577e8acca59bc3e72b65eb1277bf28d
+PERF kind=realisability seconds=0.068 cached=0 status=ok
+PERF kind=realisability seconds=0.000 cached=1 status=ok
+PERF kind=clingo seconds=0.121 cached=0 status=ok
+[   10m28s] SOLVED d0 n1  leaf #17
+SOLUTION seq=18 id=17 new=1 seconds=628.324 time=2026-12-03T02:12:48Z depth=1 node=1 iteration=0 step=asm sha256=311d05c62040d7858550d2308998bcbde8c068a69652343f11ebb51d0836c644
+PERF kind=realisability seconds=0.175 cached=0 status=ok
+PERF kind=realisability seconds=0.000 cached=1 status=ok
+PERF kind=clingo seconds=0.106 cached=0 status=ok
+[   10m28s] SOLVED d0 n1  leaf #18
+SOLUTION seq=19 id=18 new=1 seconds=628.844 time=2026-12-03T02:12:48Z depth=1 node=1 iteration=0 step=asm sha256=1b355b3e6b7ada7992a0f04cc81cefdceff6e7b98e99c71e12c5b61152d3a162
+[   10m28s] STOP   d0 n1  19 realisable assumption degradation(s); guarantee weakening is not needed
+[   10m28s] DONE   case_study_3 / mp_v1old_v2 / trace 0  19 final, 0 intermediate, 1 nodes explored, 10m28s
+Could not render ./test_files/out/case_study_3/mp_v1old_v2_trace0_fastlas_ogis_2026-12-03/graph.png (ImportError: requires pygraphviz http://pygraphviz.github.io/); graph.pkl is still written.
+mp_v1old_v2 trace 0: 19 repaired spec(s)
+.
+----------------------------------------------------------------------
+Ran 1 test in 629.499s
+
+OK
+PERFSUM kind=clingo calls=21 cached=0 seconds=2.715
+PERFSUM kind=fastlas calls=20 cached=0 seconds=611.645
+PERFSUM kind=realisability calls=39 cached=19 seconds=7.025
+PERFCOUNT ogis_asm_candidates=19
+PERFCOUNT ogis_asm_solutions=19
+PERFCOUNT ogis_asm_unrealisable=0
+PERFCOUNT ogis_early_stop=1
+PERFCOUNT ogis_gar_candidates=0
+PERFCOUNT ogis_gar_iterations=0
+PERFCOUNT ogis_gar_solutions=0
+PERFCOUNT ogis_intermediate_realisable=0
+PERFCOUNT ogis_prefer_seconds=0
+PERFCOUNT ogis_solutions_with_changed_guarantees=0
+PERFMEM self_maxrss_mb=521.4 children_maxrss_mb=437.1 cgroup_peak_mb=502.1 jvm_heap_peak_mb=100.8 jvm_old_peak_mb=56.8 jvm_heap_max_mb=4096.0
+Shutting down JVM...
+JVM shutdown initiated...
+JVM shutdown complete.

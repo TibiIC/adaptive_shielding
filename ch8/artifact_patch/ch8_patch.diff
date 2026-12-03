@@ -1,0 +1,205 @@
+--- ~/Documents/PhD/artifact-tosem/code/spec_repair/components/new_spec_encoder.py	2026-12-02 20:45:04
++++ ch8/artifact_patch/code/spec_repair/components/new_spec_encoder.py	2026-12-03 15:02:47
+@@ -1,4 +1,5 @@
+ from __future__ import annotations
++import os
+ import re
+ from collections import defaultdict
+ from typing import List, Optional, TYPE_CHECKING
+@@ -232,6 +233,8 @@
+                         output += f":- body(timepoint_of_op(next,_,V,_)), body(holds_at({atom.name},V,_)).\n"
+                         output += f":- body(timepoint_of_op(next,_,V,_)), body(not_holds_at({atom.name},V,_)).\n"
+ 
++        if learning_type == Learning.ASSUMPTION_WEAKENING and os.environ.get("SPEC_REPAIR_NO_SAME_STEP") == "1":
++            output += _no_same_step_bias(spec, names, atoms, antecedent, consequent)
+         output += "\").\n\n"
+         return output
+ 
+@@ -420,3 +423,45 @@
+     assert temp_op in ["current", "next", "prev", "eventually"]
+     out = f"\troot_consequent_holds({temp_op},{name},{id},{timepoint},S)"
+     return out
++
++
++def _current_atoms(formula_text: str, atom_names) -> set:
++    """Atoms of a formula outside PREV(...) and next(...): the ones it reads at the current step."""
++    out, i = "", 0
++    while i < len(formula_text):
++        m = re.match(r"(PREV|next)\s*\(", formula_text[i:])
++        if m:
++            depth, i = 1, i + m.end()
++            while depth and i < len(formula_text):
++                depth += {"(": 1, ")": -1}.get(formula_text[i], 0)
++                i += 1
++        else:
++            out, i = out + formula_text[i], i + 1
++    return {a for a in atom_names if re.search(rf"\b{re.escape(a)}\b", out)}
++
++
++def _no_same_step_bias(spec, names, atoms, antecedent, consequent) -> str:
++    """ch8 patch (C, Tibi 3 Dec): a learned assumption never relates an env variable to a sys variable at the same
++    time step. PREV(sys) and sys-now -> next(env) stay allowed. Only the hypothesis space changes."""
++    env = [a.name for a in atoms if a.atom_type == GR1AtomType.ENV]
++    sys_ = [a.name for a in atoms if a.atom_type == GR1AtomType.SYS]
++    text = spec.to_str()
++    out = ""
++    for name in names:
++        m = re.search(rf"assumption\s*--\s*{re.escape(name)}\s*\n\s*(.*?);", text)
++        cur = _current_atoms(m.group(1), env + sys_) if m else set()
++        banned = (sys_ if cur & set(env) else []) + (env if cur & set(sys_) else [])
++        for a in banned:
++            if antecedent:
++                out += f":- head(antecedent_exception({name},_,_,_)), body(naf(holds_at_op(current,{a},_,_))).\n"
++                out += f":- head(antecedent_exception({name},_,_,_)), body(naf(not_holds_at_op(current,{a},_,_))).\n"
++            if consequent:
++                out += f":- head(consequent_exception({name},V,_)), body(holds_at({a},V,_)).\n"
++                out += f":- head(consequent_exception({name},V,_)), body(not_holds_at({a},V,_)).\n"
++    if consequent:
++        for e in env:
++            for y in sys_:
++                for pe in ("holds_at", "not_holds_at"):
++                    for py in ("holds_at", "not_holds_at"):
++                        out += f":- head(consequent_exception(_,V,_)), body({pe}({e},V,_)), body({py}({y},V,_)).\n"
++    return out
+--- ~/Documents/PhD/artifact-tosem/code/spec_repair/components/oracles/spectra_gr1_oracle.py	2026-12-02 20:45:04
++++ ch8/artifact_patch/code/spec_repair/components/oracles/spectra_gr1_oracle.py	2026-12-03 15:03:23
+@@ -1,4 +1,7 @@
++import os
+ import re
++import subprocess
++import sys
+ from copy import deepcopy
+ from typing import Optional, List, Set, Tuple
+ 
+@@ -173,7 +176,7 @@
+         if re.search("Result: Specification is unrealizable", output):
+             return False
+         elif re.search("Result: Specification is realizable", output):
+-            return True
++            return _online_check(spec)
+         else:
+             raise Exception(output)
+ 
+@@ -214,3 +217,31 @@
+             return synthesise_check_realisability_only(spectra_file)
+         finally:
+             discard_temp_file(spectra_file)
++
++
++_ONLINE = {"first": None, "cache": {}}
++
++
++def _online_check(spec: SpectraSpecification) -> bool:
++    """ch8 patch (D, Tibi 3 Dec): with SPEC_REPAIR_ONLINE_TRACE set, a realisable candidate counts only if, after
++    replaying the trace under the shield's adaptation semantics, the current state is in its winning region
++    (scripts/online_check.py). The first specification checked is the input one (search precondition): skipped."""
++    trace = os.environ.get("SPEC_REPAIR_ONLINE_TRACE")
++    if not trace:
++        return True
++    text = spec.to_str(is_to_compile=True)
++    if _ONLINE["first"] is None:
++        _ONLINE["first"] = text
++    if text == _ONLINE["first"]:
++        return True
++    if text not in _ONLINE["cache"]:
++        f = generate_temp_filename(ext=".spectra")
++        write_to_file(f, text)
++        code = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
++        p = subprocess.run([sys.executable, os.path.join(code, "scripts", "online_check.py"), f, trace],
++                           capture_output=True, text=True, cwd=code, env=dict(os.environ, PYTHONPATH=code))
++        line = next((l for l in p.stdout.splitlines() if l.startswith("ONLINE_")), "ONLINE_FAIL no verdict: " + p.stderr[-300:])
++        print(f"[online check] {line}", flush=True)
++        _ONLINE["cache"][text] = line == "ONLINE_OK"
++        discard_temp_file(f)
++    return _ONLINE["cache"][text]
+--- /dev/null	2026-12-03 15:06:58
++++ ch8/artifact_patch/code/scripts/online_check.py	2026-12-03 15:03:09
+@@ -0,0 +1,88 @@
++"""ch8 patch (D, Tibi 3 Dec): online check of a realisable candidate against the violation trace, under the
++adaptation semantics the shield uses. The candidate is synthesised in the shield convention (assumptions G(phi)
++with no next() and no system variable written as alw(phi)); the game restarts at the last trace state that
++satisfies the initial conditions, replays the trace without its last state under rho_e & rho_s, and the reached
++state must be in the winning region W with the last state's inputs allowed by rho_e.
++    python scripts/online_check.py <spec.spectra> <violation_trace.txt>   -> prints ONLINE_OK or ONLINE_FAIL <why>"""
++import os
++import re
++import sys
++
++import jpype
++
++from spec_repair.config import PATH_TO_CLI, PATH_TO_JVM
++
++
++def shield_dialect(text):
++    sys_vars = re.findall(r"^\s*sys\s+\S+(?:\(.*?\))?\s+(\w+)\s*;", text, re.M)
++    lines = text.splitlines()
++    for i, l in enumerate(lines):
++        if re.match(r"\s*assumption\b", l) and i + 1 < len(lines):
++            m = re.match(r"^(\s*)G\s*\((.*)\)\s*;\s*$", lines[i + 1])
++            if m and "next(" not in m.group(2) and not any(re.search(rf"\b{v}\b", m.group(2)) for v in sys_vars):
++                lines[i + 1] = f"{m.group(1)}alw({m.group(2)});"
++    return "\n".join(lines) + "\n"
++
++
++def read_trace(path):
++    states = {}
++    for t, (neg, var, k) in enumerate(re.findall(r"(not_)?holds_at\((\w+),(\d+),\w+\)", open(path).read())):
++        states.setdefault(int(k), {})[var] = "false" if neg else "true"
++    return [states[k] for k in sorted(states)]
++
++
++def check(spec_path, trace_path):
++    tmp = spec_path + ".shield.spectra"
++    with open(tmp, "w") as f:
++        f.write(shield_dialect(open(spec_path).read()))
++    jpype.startJVM(PATH_TO_JVM, "--finalization=disabled", classpath=[PATH_TO_CLI])
++    J = jpype.JClass
++    J("java.lang.System").setOut(J("java.io.PrintStream")(J("java.io.OutputStream").nullOutputStream()))
++    J("tau.smlab.syntech.jtlv.BDDPackage").setCurrPackage(J("tau.smlab.syntech.jtlv.BDDPackage").JTLV,
++                                                          J("tau.smlab.syntech.jtlv.BDDPackage$BBDPackageVersion").DEFAULT)
++    Env = J("tau.smlab.syntech.jtlv.Env")
++    gi = J("tau.smlab.syntech.spectragameinput.SpectraInputProviderNoIDE")().getGameInput(tmp)
++    J("tau.smlab.syntech.gameinputtrans.TranslationProvider").translate(
++        gi, J("tau.smlab.syntech.gameinputtrans.translator.DefaultTranslators").getDefaultTranslators())
++    model = J("tau.smlab.syntech.bddgenerator.BDDGenerator").generateGameModel(
++        gi, J("tau.smlab.syntech.bddgenerator.BDDGenerator$TraceInfo").NONE, False,
++        J("tau.smlab.syntech.gamemodel.PlayerModule$TransFuncType").SINGLE_FUNC, False)
++    game = J("tau.smlab.syntech.games.gr1.GR1Game")(model)
++    if not game.checkRealizability():
++        return "unrealisable in the shield convention"
++    W = game.sysWinningStates()
++    ini = model.getEnv().initial().and_(model.getSys().initial())
++    env_trans = model.getEnv().trans()
++    trans = env_trans.and_(model.getSys().trans())
++    names = {str(f) for f in list(model.getEnv().getAllFields()) + list(model.getSys().getAllFields())}
++
++    def assign(d, primed=False):
++        b = Env.TRUE()
++        for k, v in d.items():
++            if k in names:
++                x = Env.getBDDValue(k, v)
++                b = b.and_(Env.prime(x) if primed else x)
++        return b
++
++    states = read_trace(trace_path)
++    past, current = states[:-1], states[-1]
++    env_names = {str(f) for f in model.getEnv().getAllFields()}
++    start = next((t for t in range(len(past) - 1, -1, -1) if not ini.and_(assign(past[t])).isZero()), None)
++    if start is None:
++        return "no trace state satisfies the initial conditions"
++    S = ini.and_(assign(past[start]))
++    for t in range(start + 1, len(past)):
++        S = Env.unprime(S.and_(trans).and_(assign(past[t], True)).exist(Env.globalUnprimeVars()))
++        if S.isZero():
++            return f"trace step {t} not allowed by rho_e & rho_s (restart at {start})"
++    SW = S.and_(W)
++    if SW.isZero():
++        return f"current state not in W (restart at {start})"
++    if SW.and_(env_trans).and_(assign({k: v for k, v in current.items() if k in env_names}, True)).isZero():
++        return f"current input not allowed by rho_e (restart at {start})"
++    return None
++
++
++if __name__ == "__main__":
++    why = check(sys.argv[1], sys.argv[2])
++    print("ONLINE_OK" if why is None else f"ONLINE_FAIL {why}")

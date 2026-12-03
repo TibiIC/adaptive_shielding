@@ -1,0 +1,37 @@
+{
+ "from_spec": "spec_0",
+ "kind": "a2",
+ "v1": true,
+ "v2": false,
+ "env_seed": 119,
+ "states": 3,
+ "trace": [
+  [
+   {
+    "highwater": "false",
+    "methane": "false"
+   },
+   {
+    "pump": "false"
+   }
+  ],
+  [
+   {
+    "highwater": "false",
+    "methane": "false"
+   },
+   {
+    "pump": "false"
+   }
+  ],
+  [
+   {
+    "highwater": "true",
+    "methane": "true"
+   },
+   {
+    "pump": "true"
+   }
+  ]
+ ]
+}

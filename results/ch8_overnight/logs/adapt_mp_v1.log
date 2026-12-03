@@ -1,0 +1,5 @@
+mp_v1 t0 fastlas: rc=0 (finished) 122.8s, 1 realisable candidate(s) in /opt/artifact/code/tests/test_files/out/case_study_3/mp_v1_trace0_fastlas_ogis_2026-12-03
+final step mp_v1_trace0_fastlas_ogis_2026-12-03: rc=0, 1 learned solution(s)
+real 148.76
+user 0.02
+sys 0.05

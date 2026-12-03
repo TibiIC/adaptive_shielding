@@ -1,0 +1,111 @@
+{
+ "post": 2,
+ "violations": 3,
+ "from_spec": "spec_0",
+ "kind": "a2",
+ "v1": true,
+ "v2": false,
+ "env_seed": 318,
+ "states": 11,
+ "trace": [
+  [
+   {
+    "highwater": "false",
+    "methane": "false"
+   },
+   {
+    "pump": "false"
+   }
+  ],
+  [
+   {
+    "highwater": "false",
+    "methane": "false"
+   },
+   {
+    "pump": "false"
+   }
+  ],
+  [
+   {
+    "highwater": "true",
+    "methane": "true"
+   },
+   {
+    "pump": "true"
+   }
+  ],
+  [
+   {
+    "highwater": "false",
+    "methane": "true"
+   },
+   {
+    "pump": "false"
+   }
+  ],
+  [
+   {
+    "highwater": "false",
+    "methane": "true"
+   },
+   {
+    "pump": "false"
+   }
+  ],
+  [
+   {
+    "highwater": "true",
+    "methane": "true"
+   },
+   {
+    "pump": "false"
+   }
+  ],
+  [
+   {
+    "highwater": "true",
+    "methane": "true"
+   },
+   {
+    "pump": "false"
+   }
+  ],
+  [
+   {
+    "highwater": "true",
+    "methane": "true"
+   },
+   {
+    "pump": "false"
+   }
+  ],
+  [
+   {
+    "highwater": "true",
+    "methane": "true"
+   },
+   {
+    "pump": "false"
+   }
+  ],
+  [
+   {
+    "highwater": "true",
+    "methane": "false"
+   },
+   {
+    "pump": "false"
+   }
+  ],
+  [
+   {
+    "highwater": "true",
+    "methane": "false"
+   },
+   {
+    "pump": "true"
+   }
+  ]
+ ]
+}

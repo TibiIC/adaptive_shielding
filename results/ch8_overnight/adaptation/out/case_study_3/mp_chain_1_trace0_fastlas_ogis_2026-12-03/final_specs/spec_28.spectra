@@ -1,0 +1,157 @@
+module Minepump
+
+env boolean highwater;
+env boolean methane;
+sys boolean pump;
+
+
+assumption -- initial_assumption
+	(highwater=false&methane=false);
+
+assumption -- assumption1_1
+	G(((PREV(pump=true)&pump=true)->next(highwater=false)));
+
+assumption -- assumption2_1_0_0
+	G(((next(highwater=true)&PREV(pump=true))->(highwater=false|methane=false)));
+
+assumption -- assumption2_1_0_1
+	G((next(highwater=true)->((highwater=false|methane=false)|(highwater=true&pump=false))));
+
+assumption -- assumption2_1_1_0
+	G(((next(methane=false)&pump=true)->(highwater=false|methane=false)));
+
+assumption -- assumption2_1_1_1
+	G(((next(methane=false)&PREV(highwater=false))->(highwater=false|methane=false)));
+
+assumption -- assumption2_1_2_0
+	G((PREV((methane=true&pump=true))->(highwater=false|methane=false)));
+
+assumption -- assumption2_1_2_1
+	G((PREV((methane=true&highwater=false))->(highwater=false|methane=false)));
+
+assumption -- assumption2_1_3
+	G((highwater=false->(highwater=false|methane=false)));
+
+assumption -- assumption2_1_4_0
+	G((PREV((highwater=true&pump=true))->(highwater=false|methane=false)));
+
+assumption -- assumption2_1_4_1
+	G((PREV((highwater=true&methane=false))->(highwater=false|methane=false)));
+
+assumption -- assumption2_1_5
+	G((PREV(pump=true)->(highwater=false|methane=false)));
+
+assumption -- assumption2_1_6_0
+	G(((pump=false&pump=true)->(highwater=false|methane=false)));
+
+assumption -- assumption2_1_6_1
+	G((pump=false->(((highwater=false|methane=false)|PREV(methane=false))|PREV(methane=true))));
+
+assumption -- assumption2_1_7_0
+	G((PREV(pump=true)->((highwater=false|methane=false)|PREV(methane=false))));
+
+assumption -- assumption2_1_7_1
+	G((next(highwater=false)->((highwater=false|methane=false)|PREV(methane=false))));
+
+assumption -- assumption2_1_8_0
+	G((PREV(pump=true)->((highwater=false|methane=false)|PREV(highwater=false))));
+
+assumption -- assumption2_1_8_1
+	G((((highwater=false|methane=false)|PREV(highwater=false))|pump=false));
+
+assumption -- assumption2_1_9
+	GF((highwater=false|methane=false));
+
+assumption -- assumption2_1_2_2
+	G((PREV(methane=true)->((highwater=false|methane=false)|pump=false)));
+
+assumption -- assumption2_1_2_3
+	G((PREV(methane=true)->((highwater=false|methane=false)|(next(highwater=true)&pump=false))));
+
+assumption -- assumption2_1_7_2
+	G((((highwater=false|methane=false)|PREV(methane=false))|(methane=true&pump=false)));
+
+assumption -- assumption2_1_7_3
+	G((((highwater=false|methane=false)|PREV(methane=false))|(highwater=true&PREV(pump=false))));
+
+assumption -- assumption2_1_0_2
+	G((next(highwater=true)->(((highwater=false|methane=false)|PREV(methane=false))|PREV(methane=true))));
+
+assumption -- assumption2_1_0_3
+	G((next(highwater=true)->((highwater=false|methane=false)|(pump=false&PREV(pump=false)))));
+
+assumption -- assumption2_1_1_2
+	G((next(methane=false)->((highwater=false|methane=false)|PREV(methane=true))));
+
+assumption -- assumption2_1_1_3
+	G((next(methane=false)->((highwater=false|methane=false)|PREV(highwater=true))));
+
+assumption -- assumption2_1_4_2
+	G((PREV(highwater=true)->((highwater=false|methane=false)|next(highwater=true))));
+
+assumption -- assumption2_1_4_3
+	G((PREV(highwater=true)->((highwater=false|methane=false)|(next(highwater=true)&pump=false))));
+
+assumption -- assumption2_1_8_2
+	G((((highwater=false|methane=false)|PREV(highwater=false))|next(highwater=true)));
+
+assumption -- assumption2_1_8_3
+	G((((highwater=false|methane=false)|PREV(highwater=false))|(highwater=true&PREV(pump=false))));
+
+assumption -- assumption2_1_1_4
+	G((next(methane=false)->((highwater=false|methane=false)|(pump=false&PREV(pump=false)))));
+
+assumption -- assumption2_1_1_5
+	G((next(methane=false)->((highwater=false|methane=false)|(methane=true&next(highwater=true)))));
+
+assumption -- assumption2_1_0_4
+	G((next(highwater=true)->((highwater=false|methane=false)|(highwater=true&PREV(pump=false)))));
+
+assumption -- assumption2_1_0_5
+	G((next(highwater=true)->(((highwater=false|methane=false)|(methane=true&next(methane=true)))|PREV((highwater=true&methane=true)))));
+
+assumption -- assumption2_1_6_2
+	G((pump=false->((highwater=false|methane=false)|(methane=true&next(highwater=true)))));
+
+assumption -- assumption2_1_6_3
+	G((pump=false->((highwater=false|methane=false)|(methane=true&PREV(pump=false)))));
+
+assumption -- assumption2_1_1_6
+	G((next(methane=false)->((highwater=false|methane=false)|(next(highwater=true)&pump=false))));
+
+assumption -- assumption2_1_1_7
+	G((next(methane=false)->((highwater=false|methane=false)|PREV((highwater=true&methane=true)))));
+
+assumption -- assumption2_1_7_4
+	G((((highwater=false|methane=false)|PREV(methane=false))|(next(highwater=true)&pump=false)));
+
+assumption -- assumption2_1_7_5
+	G((((highwater=false|methane=false)|PREV(methane=false))|PREV((highwater=true&methane=true))));
+
+assumption -- assumption2_1_8_4
+	G((((highwater=false|methane=false)|PREV(highwater=false))|(next(highwater=true)&pump=false)));
+
+assumption -- assumption2_1_8_5
+	G((((highwater=false|methane=false)|PREV(highwater=false))|PREV((highwater=true&methane=true))));
+
+assumption -- assumption2_1_0
+	G((next(highwater=true)->(((highwater=false|methane=false)|(next(methane=true)&pump=false))|(methane=true&PREV(methane=true)))));
+
+assumption -- assumption2_1_6_4
+	G((pump=false->(((highwater=false|methane=false)|next((highwater=true&methane=false)))|(next(methane=true)&pump=false))));
+
+assumption -- assumption2_1_6_5
+	G((pump=false->F((highwater=false|methane=false))));
+
+assumption -- assumption2_1_7
+	G((((highwater=false|methane=false)|PREV(methane=false))|(methane=true&PREV(methane=true))));
+
+guarantee -- initial_guarantee
+	pump=false;
+
+guarantee -- guarantee1_1
+	G((highwater=true->(next(pump=true)|highwater=true)));
+
+guarantee -- guarantee2_1
+	G((methane=true->next(pump=false)));
+

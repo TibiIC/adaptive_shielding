@@ -1,0 +1,962 @@
+module Submarine
+
+sys boolean up;
+sys boolean down;
+sys boolean rescues1;
+sys boolean rescues2;
+sys boolean rescues3;
+sys boolean rescues4;
+env boolean operational;
+env boolean faster_rate;
+env boolean reset_flag;
+env boolean diver_at_depth1;
+env boolean diver_at_depth2;
+env boolean diver_at_depth3;
+env boolean diver_at_depth4;
+env boolean oxygen0;
+env boolean oxygen1;
+env boolean oxygen2;
+env boolean oxygen3;
+env boolean oxygen4;
+env boolean oxygen5;
+env boolean oxygen6;
+env boolean depth0;
+env boolean depth1;
+env boolean depth2;
+env boolean depth3;
+env boolean depth4;
+
+assumption -- surface_start
+	ini faster_rate=false & operational=false & reset_flag=true & diver_at_depth1=false & diver_at_depth2=false & diver_at_depth3=false & diver_at_depth4=false & oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false;
+assumption -- oxygen_does_not_increase_at_surface_after_reset
+	alw(oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false & reset_flag=true -> next(oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_0_to_1
+	alw(oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false & reset_flag=false -> next(oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_1_to_2
+	alw(oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_2_to_3
+	alw(oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_3_to_4
+	alw(oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_4_to_5
+	alw(oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_5_to_6
+	alw(oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_6_to_7
+	alw(oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_7_to_8
+	alw(oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_8_to_9
+	alw(oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_9_to_10
+	alw(oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_10_to_11
+	alw(oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_11_to_12
+	alw(oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_12_to_13
+	alw(oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_13_to_14
+	alw(oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_14_to_15
+	alw(oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_15_to_16
+	alw(oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_16_to_17
+	alw(oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_17_to_18
+	alw(oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_18_to_19
+	alw(oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_19_to_20
+	alw(oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_20_to_21
+	alw(oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_21_to_22
+	alw(oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_22_to_23
+	alw(oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_23_to_24
+	alw(oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_24_to_25
+	alw(oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_25_to_26
+	alw(oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_26_to_27
+	alw(oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_27_to_28
+	alw(oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_28_to_29
+	alw(oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_29_to_30
+	alw(oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_30_to_31
+	alw(oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_31_to_32
+	alw(oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_32_to_33
+	alw(oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_33_to_34
+	alw(oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_34_to_35
+	alw(oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_35_to_36
+	alw(oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_36_to_37
+	alw(oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_37_to_38
+	alw(oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_38_to_39
+	alw(oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_39_to_40
+	alw(oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_40_to_41
+	alw(oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_41_to_42
+	alw(oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_42_to_43
+	alw(oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_43_to_44
+	alw(oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_44_to_45
+	alw(oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_45_to_46
+	alw(oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_46_to_47
+	alw(oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_47_to_48
+	alw(oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_48_to_49
+	alw(oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_49_to_50
+	alw(oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_50_to_51
+	alw(oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_51_to_52
+	alw(oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_52_to_53
+	alw(oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_53_to_54
+	alw(oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_54_to_55
+	alw(oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_55_to_56
+	alw(oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_56_to_57
+	alw(oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_57_to_58
+	alw(oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_58_to_59
+	alw(oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_59_to_60
+	alw(oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_60_to_61
+	alw(oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_61_to_62
+	alw(oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_62_to_63
+	alw(oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false));
+assumption -- oxygen_increases_at_surface_from_63_to_64
+	alw(oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=true));
+assumption -- max_oxygen_at_surface_stays_max
+	alw(oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=true & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false & down=false -> next(oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=true));
+
+assumption -- oxygen_decreases_from_64_to_63_on_down
+	alw(faster_rate=false & oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=true & down=true -> next(oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_63_to_62
+	alw(faster_rate=false & oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_62_to_61
+	alw(faster_rate=false & oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_61_to_60
+	alw(faster_rate=false & oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_60_to_59
+	alw(faster_rate=false & oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_59_to_58
+	alw(faster_rate=false & oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_58_to_57
+	alw(faster_rate=false & oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_57_to_56
+	alw(faster_rate=false & oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_56_to_55
+	alw(faster_rate=false & oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_55_to_54
+	alw(faster_rate=false & oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_54_to_53
+	alw(faster_rate=false & oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_53_to_52
+	alw(faster_rate=false & oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_52_to_51
+	alw(faster_rate=false & oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_51_to_50
+	alw(faster_rate=false & oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_50_to_49
+	alw(faster_rate=false & oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_49_to_48
+	alw(faster_rate=false & oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_48_to_47
+	alw(faster_rate=false & oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_47_to_46
+	alw(faster_rate=false & oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_46_to_45
+	alw(faster_rate=false & oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_45_to_44
+	alw(faster_rate=false & oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_44_to_43
+	alw(faster_rate=false & oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_43_to_42
+	alw(faster_rate=false & oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_42_to_41
+	alw(faster_rate=false & oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_41_to_40
+	alw(faster_rate=false & oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_40_to_39
+	alw(faster_rate=false & oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_39_to_38
+	alw(faster_rate=false & oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_38_to_37
+	alw(faster_rate=false & oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_37_to_36
+	alw(faster_rate=false & oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_36_to_35
+	alw(faster_rate=false & oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_35_to_34
+	alw(faster_rate=false & oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_34_to_33
+	alw(faster_rate=false & oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_33_to_32
+	alw(faster_rate=false & oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_32_to_31
+	alw(faster_rate=false & oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_31_to_30
+	alw(faster_rate=false & oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_30_to_29
+	alw(faster_rate=false & oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_29_to_28
+	alw(faster_rate=false & oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_28_to_27
+	alw(faster_rate=false & oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_27_to_26
+	alw(faster_rate=false & oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_26_to_25
+	alw(faster_rate=false & oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_25_to_24
+	alw(faster_rate=false & oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_24_to_23
+	alw(faster_rate=false & oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_23_to_22
+	alw(faster_rate=false & oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_22_to_21
+	alw(faster_rate=false & oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_21_to_20
+	alw(faster_rate=false & oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_20_to_19
+	alw(faster_rate=false & oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_19_to_18
+	alw(faster_rate=false & oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_18_to_17
+	alw(faster_rate=false & oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_17_to_16
+	alw(faster_rate=false & oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_16_to_15
+	alw(faster_rate=false & oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_15_to_14
+	alw(faster_rate=false & oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_14_to_13
+	alw(faster_rate=false & oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_13_to_12
+	alw(faster_rate=false & oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_12_to_11
+	alw(faster_rate=false & oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_11_to_10
+	alw(faster_rate=false & oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_10_to_9
+	alw(faster_rate=false & oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_9_to_8
+	alw(faster_rate=false & oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_8_to_7
+	alw(faster_rate=false & oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_7_to_6
+	alw(faster_rate=false & oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_6_to_5
+	alw(faster_rate=false & oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_5_to_4
+	alw(faster_rate=false & oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_4_to_3
+	alw(faster_rate=false & oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_3_to_2
+	alw(faster_rate=false & oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_2_to_1
+	alw(faster_rate=false & oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_1_to_0
+	alw(faster_rate=false & oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false));
+
+assumption -- min_oxygen_at_depth_stays_min
+	alw(oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_from_64_to_62_by2_on_down
+	alw(faster_rate=true & oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=true & down=true -> next(oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_63_to_61_by2
+        alw(faster_rate=true & oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_62_to_60_by2
+        alw(faster_rate=true & oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_61_to_59_by2
+        alw(faster_rate=true & oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_60_to_58_by2
+        alw(faster_rate=true & oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_59_to_57_by2
+        alw(faster_rate=true & oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_58_to_56_by2
+        alw(faster_rate=true & oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_57_to_55_by2
+        alw(faster_rate=true & oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_56_to_54_by2
+        alw(faster_rate=true & oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_55_to_53_by2
+        alw(faster_rate=true & oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_54_to_52_by2
+        alw(faster_rate=true & oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_53_to_51_by2
+        alw(faster_rate=true & oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_52_to_50_by2
+        alw(faster_rate=true & oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_51_to_49_by2
+        alw(faster_rate=true & oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_50_to_48_by2
+        alw(faster_rate=true & oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_49_to_47_by2
+        alw(faster_rate=true & oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_48_to_46_by2
+        alw(faster_rate=true & oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_47_to_45_by2
+        alw(faster_rate=true & oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_46_to_44_by2
+        alw(faster_rate=true & oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_45_to_43_by2
+        alw(faster_rate=true & oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_44_to_42_by2
+        alw(faster_rate=true & oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_43_to_41_by2
+        alw(faster_rate=true & oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_42_to_40_by2
+        alw(faster_rate=true & oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_41_to_39_by2
+        alw(faster_rate=true & oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_40_to_38_by2
+        alw(faster_rate=true & oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_39_to_37_by2
+        alw(faster_rate=true & oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_38_to_36_by2
+        alw(faster_rate=true & oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_37_to_35_by2
+        alw(faster_rate=true & oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_36_to_34_by2
+        alw(faster_rate=true & oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_35_to_33_by2
+        alw(faster_rate=true & oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_34_to_32_by2
+        alw(faster_rate=true & oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_33_to_31_by2
+        alw(faster_rate=true & oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_32_to_30_by2
+        alw(faster_rate=true & oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_31_to_29_by2
+        alw(faster_rate=true & oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_30_to_28_by2
+        alw(faster_rate=true & oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_29_to_27_by2
+        alw(faster_rate=true & oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_28_to_26_by2
+        alw(faster_rate=true & oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_27_to_25_by2
+        alw(faster_rate=true & oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_26_to_24_by2
+        alw(faster_rate=true & oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_25_to_23_by2
+        alw(faster_rate=true & oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_24_to_22_by2
+        alw(faster_rate=true & oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_23_to_21_by2
+        alw(faster_rate=true & oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_22_to_20_by2
+        alw(faster_rate=true & oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_21_to_19_by2
+        alw(faster_rate=true & oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_20_to_18_by2
+        alw(faster_rate=true & oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_19_to_17_by2
+        alw(faster_rate=true & oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_18_to_16_by2
+        alw(faster_rate=true & oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_17_to_15_by2
+        alw(faster_rate=true & oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_16_to_14_by2
+        alw(faster_rate=true & oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_15_to_13_by2
+        alw(faster_rate=true & oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_14_to_12_by2
+        alw(faster_rate=true & oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_13_to_11_by2
+        alw(faster_rate=true & oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_12_to_10_by2
+        alw(faster_rate=true & oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_11_to_9_by2
+        alw(faster_rate=true & oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_10_to_8_by2
+        alw(faster_rate=true & oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_9_to_7_by2
+        alw(faster_rate=true & oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_8_to_6_by2
+        alw(faster_rate=true & oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_7_to_5_by2
+        alw(faster_rate=true & oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_6_to_4_by2
+        alw(faster_rate=true & oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_5_to_3_by2
+        alw(faster_rate=true & oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_4_to_2_by2
+        alw(faster_rate=true & oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_3_to_1_by2
+        alw(faster_rate=true & oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_2_to_0_by2
+        alw(faster_rate=true & oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false));
+
+assumption -- oxygen_decreases_at_depth_from_1_to_0_by2
+        alw(faster_rate=true & oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false));
+
+assumption -- going_down_increases_depth_from_0_to_1
+	alw(depth0=false & depth1=false & depth2=false & depth3=false & depth4=false & down=true -> next(depth0=true & depth1=false & depth2=false & depth3=false & depth4=false));
+assumption -- going_down_increases_depth_from_1_to_2
+	alw(depth0=true & depth1=false & depth2=false & depth3=false & depth4=false & down=true -> next(depth0=false & depth1=true & depth2=false & depth3=false & depth4=false));
+assumption -- going_down_increases_depth_from_2_to_3
+	alw(depth0=false & depth1=true & depth2=false & depth3=false & depth4=false & down=true -> next(depth0=true & depth1=true & depth2=false & depth3=false & depth4=false));
+assumption -- going_down_increases_depth_from_3_to_4
+	alw(depth0=true & depth1=true & depth2=false & depth3=false & depth4=false & down=true -> next(depth0=false & depth1=false & depth2=true & depth3=false & depth4=false));
+assumption -- going_down_increases_depth_from_4_to_5
+	alw(depth0=false & depth1=false & depth2=true & depth3=false & depth4=false & down=true -> next(depth0=true & depth1=false & depth2=true & depth3=false & depth4=false));
+assumption -- going_down_increases_depth_from_5_to_6
+	alw(depth0=true & depth1=false & depth2=true & depth3=false & depth4=false & down=true -> next(depth0=false & depth1=true & depth2=true & depth3=false & depth4=false));
+assumption -- going_down_increases_depth_from_6_to_7
+	alw(depth0=false & depth1=true & depth2=true & depth3=false & depth4=false & down=true -> next(depth0=true & depth1=true & depth2=true & depth3=false & depth4=false));
+assumption -- going_down_increases_depth_from_7_to_8
+	alw(depth0=true & depth1=true & depth2=true & depth3=false & depth4=false & down=true -> next(depth0=false & depth1=false & depth2=false & depth3=true & depth4=false));
+assumption -- going_down_increases_depth_from_8_to_9
+	alw(depth0=false & depth1=false & depth2=false & depth3=true & depth4=false & down=true -> next(depth0=true & depth1=false & depth2=false & depth3=true & depth4=false));
+assumption -- going_down_increases_depth_from_9_to_10
+	alw(depth0=true & depth1=false & depth2=false & depth3=true & depth4=false & down=true -> next(depth0=false & depth1=true & depth2=false & depth3=true & depth4=false));
+assumption -- going_down_increases_depth_from_10_to_11
+	alw(depth0=false & depth1=true & depth2=false & depth3=true & depth4=false & down=true -> next(depth0=true & depth1=true & depth2=false & depth3=true & depth4=false));
+assumption -- going_down_increases_depth_from_11_to_12
+	alw(depth0=true & depth1=true & depth2=false & depth3=true & depth4=false & down=true -> next(depth0=false & depth1=false & depth2=true & depth3=true & depth4=false));
+assumption -- going_down_increases_depth_from_12_to_13
+	alw(depth0=false & depth1=false & depth2=true & depth3=true & depth4=false & down=true -> next(depth0=true & depth1=false & depth2=true & depth3=true & depth4=false));
+assumption -- going_down_increases_depth_from_13_to_14
+	alw(depth0=true & depth1=false & depth2=true & depth3=true & depth4=false & down=true -> next(depth0=false & depth1=true & depth2=true & depth3=true & depth4=false));
+assumption -- going_down_increases_depth_from_14_to_15
+	alw(depth0=false & depth1=true & depth2=true & depth3=true & depth4=false & down=true -> next(depth0=true & depth1=true & depth2=true & depth3=true & depth4=false));
+assumption -- going_down_increases_depth_from_15_to_16
+	alw(depth0=true & depth1=true & depth2=true & depth3=true & depth4=false & down=true -> next(depth0=false & depth1=false & depth2=false & depth3=false & depth4=true));
+assumption -- going_down_increases_depth_from_16_to_17
+	alw(depth0=false & depth1=false & depth2=false & depth3=false & depth4=true & down=true -> next(depth0=true & depth1=false & depth2=false & depth3=false & depth4=true));
+assumption -- going_down_increases_depth_from_17_to_18
+	alw(depth0=true & depth1=false & depth2=false & depth3=false & depth4=true & down=true -> next(depth0=false & depth1=true & depth2=false & depth3=false & depth4=true));
+assumption -- going_down_increases_depth_from_18_to_19
+	alw(depth0=false & depth1=true & depth2=false & depth3=false & depth4=true & down=true -> next(depth0=true & depth1=true & depth2=false & depth3=false & depth4=true));
+assumption -- going_down_increases_depth_from_19_to_20
+	alw(depth0=true & depth1=true & depth2=false & depth3=false & depth4=true & down=true -> next(depth0=false & depth1=false & depth2=true & depth3=false & depth4=true));
+assumption -- going_down_increases_depth_from_20_to_21
+	alw(depth0=false & depth1=false & depth2=true & depth3=false & depth4=true & down=true -> next(depth0=true & depth1=false & depth2=true & depth3=false & depth4=true));
+assumption -- going_down_increases_depth_from_21_to_22
+	alw(depth0=true & depth1=false & depth2=true & depth3=false & depth4=true & down=true -> next(depth0=false & depth1=true & depth2=true & depth3=false & depth4=true));
+assumption -- going_down_increases_depth_from_22_to_23
+	alw(depth0=false & depth1=true & depth2=true & depth3=false & depth4=true & down=true -> next(depth0=true & depth1=true & depth2=true & depth3=false & depth4=true));
+assumption -- going_down_at_max_depth_stays_at_max_depth
+	alw(depth0=true & depth1=true & depth2=true & depth3=false & depth4=true & down=true -> next(depth0=true & depth1=true & depth2=true & depth3=false & depth4=true));
+assumption -- going_up_decreases_depth_from_23_to_22
+	alw(depth0=true & depth1=true & depth2=true & depth3=false & depth4=true & up=true -> next(depth0=false & depth1=true & depth2=true & depth3=false & depth4=true));
+assumption -- going_up_decreases_depth_from_22_to_21
+	alw(depth0=false & depth1=true & depth2=true & depth3=false & depth4=true & up=true -> next(depth0=true & depth1=false & depth2=true & depth3=false & depth4=true));
+assumption -- going_up_decreases_depth_from_21_to_20
+	alw(depth0=true & depth1=false & depth2=true & depth3=false & depth4=true & up=true -> next(depth0=false & depth1=false & depth2=true & depth3=false & depth4=true));
+assumption -- going_up_decreases_depth_from_20_to_19
+	alw(depth0=false & depth1=false & depth2=true & depth3=false & depth4=true & up=true -> next(depth0=true & depth1=true & depth2=false & depth3=false & depth4=true));
+assumption -- going_up_decreases_depth_from_19_to_18
+	alw(depth0=true & depth1=true & depth2=false & depth3=false & depth4=true & up=true -> next(depth0=false & depth1=true & depth2=false & depth3=false & depth4=true));
+assumption -- going_up_decreases_depth_from_18_to_17
+	alw(depth0=false & depth1=true & depth2=false & depth3=false & depth4=true & up=true -> next(depth0=true & depth1=false & depth2=false & depth3=false & depth4=true));
+assumption -- going_up_decreases_depth_from_17_to_16
+	alw(depth0=true & depth1=false & depth2=false & depth3=false & depth4=true & up=true -> next(depth0=false & depth1=false & depth2=false & depth3=false & depth4=true));
+assumption -- going_up_decreases_depth_from_16_to_15
+	alw(depth0=false & depth1=false & depth2=false & depth3=false & depth4=true & up=true -> next(depth0=true & depth1=true & depth2=true & depth3=true & depth4=false));
+assumption -- going_up_decreases_depth_from_15_to_14
+	alw(depth0=true & depth1=true & depth2=true & depth3=true & depth4=false & up=true -> next(depth0=false & depth1=true & depth2=true & depth3=true & depth4=false));
+assumption -- going_up_decreases_depth_from_14_to_13
+	alw(depth0=false & depth1=true & depth2=true & depth3=true & depth4=false & up=true -> next(depth0=true & depth1=false & depth2=true & depth3=true & depth4=false));
+assumption -- going_up_decreases_depth_from_13_to_12
+	alw(depth0=true & depth1=false & depth2=true & depth3=true & depth4=false & up=true -> next(depth0=false & depth1=false & depth2=true & depth3=true & depth4=false));
+assumption -- going_up_decreases_depth_from_12_to_11
+	alw(depth0=false & depth1=false & depth2=true & depth3=true & depth4=false & up=true -> next(depth0=true & depth1=true & depth2=false & depth3=true & depth4=false));
+assumption -- going_up_decreases_depth_from_11_to_10
+	alw(depth0=true & depth1=true & depth2=false & depth3=true & depth4=false & up=true -> next(depth0=false & depth1=true & depth2=false & depth3=true & depth4=false));
+assumption -- going_up_decreases_depth_from_10_to_9
+	alw(depth0=false & depth1=true & depth2=false & depth3=true & depth4=false & up=true -> next(depth0=true & depth1=false & depth2=false & depth3=true & depth4=false));
+assumption -- going_up_decreases_depth_from_9_to_8
+	alw(depth0=true & depth1=false & depth2=false & depth3=true & depth4=false & up=true -> next(depth0=false & depth1=false & depth2=false & depth3=true & depth4=false));
+assumption -- going_up_decreases_depth_from_8_to_7
+	alw(depth0=false & depth1=false & depth2=false & depth3=true & depth4=false & up=true -> next(depth0=true & depth1=true & depth2=true & depth3=false & depth4=false));
+assumption -- going_up_decreases_depth_from_7_to_6
+	alw(depth0=true & depth1=true & depth2=true & depth3=false & depth4=false & up=true -> next(depth0=false & depth1=true & depth2=true & depth3=false & depth4=false));
+assumption -- going_up_decreases_depth_from_6_to_5
+	alw(depth0=false & depth1=true & depth2=true & depth3=false & depth4=false & up=true -> next(depth0=true & depth1=false & depth2=true & depth3=false & depth4=false));
+assumption -- going_up_decreases_depth_from_5_to_4
+	alw(depth0=true & depth1=false & depth2=true & depth3=false & depth4=false & up=true -> next(depth0=false & depth1=false & depth2=true & depth3=false & depth4=false));
+assumption -- going_up_decreases_depth_from_4_to_3
+	alw(depth0=false & depth1=false & depth2=true & depth3=false & depth4=false & up=true -> next(depth0=true & depth1=true & depth2=false & depth3=false & depth4=false));
+assumption -- going_up_decreases_depth_from_3_to_2
+	alw(depth0=true & depth1=true & depth2=false & depth3=false & depth4=false & up=true -> next(depth0=false & depth1=true & depth2=false & depth3=false & depth4=false));
+assumption -- going_up_decreases_depth_from_2_to_1
+	alw(depth0=false & depth1=true & depth2=false & depth3=false & depth4=false & up=true -> next(depth0=true & depth1=false & depth2=false & depth3=false & depth4=false));
+assumption -- going_up_decreases_depth_from_1_to_0
+	alw(depth0=true & depth1=false & depth2=false & depth3=false & depth4=false & up=true -> next(operational=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false));
+assumption -- going_up_at_surface_stays_at_surface
+	alw(depth0=false & depth1=false & depth2=false & depth3=false & depth4=false & up=true -> next(depth0=false & depth1=false & depth2=false & depth3=false & depth4=false));
+assumption -- not_moving_keeps_depth_at_0
+	alw(depth0=false & depth1=false & depth2=false & depth3=false & depth4=false & up=false & down=false -> next(depth0=false & depth1=false & depth2=false & depth3=false & depth4=false));
+assumption -- not_moving_keeps_depth_at_1
+	alw(depth0=true & depth1=false & depth2=false & depth3=false & depth4=false & up=false & down=false -> next(depth0=true & depth1=false & depth2=false & depth3=false & depth4=false));
+assumption -- not_moving_keeps_depth_at_2
+	alw(depth0=false & depth1=true & depth2=false & depth3=false & depth4=false & up=false & down=false -> next(depth0=false & depth1=true & depth2=false & depth3=false & depth4=false));
+assumption -- not_moving_keeps_depth_at_3
+	alw(depth0=true & depth1=true & depth2=false & depth3=false & depth4=false & up=false & down=false -> next(depth0=true & depth1=true & depth2=false & depth3=false & depth4=false));
+assumption -- not_moving_keeps_depth_at_4
+	alw(depth0=false & depth1=false & depth2=true & depth3=false & depth4=false & up=false & down=false -> next(depth0=false & depth1=false & depth2=true & depth3=false & depth4=false));
+assumption -- not_moving_keeps_depth_at_5
+	alw(depth0=true & depth1=false & depth2=true & depth3=false & depth4=false & up=false & down=false -> next(depth0=true & depth1=false & depth2=true & depth3=false & depth4=false));
+assumption -- not_moving_keeps_depth_at_6
+	alw(depth0=false & depth1=true & depth2=true & depth3=false & depth4=false & up=false & down=false -> next(depth0=false & depth1=true & depth2=true & depth3=false & depth4=false));
+assumption -- not_moving_keeps_depth_at_7
+	alw(depth0=true & depth1=true & depth2=true & depth3=false & depth4=false & up=false & down=false -> next(depth0=true & depth1=true & depth2=true & depth3=false & depth4=false));
+assumption -- not_moving_keeps_depth_at_8
+	alw(depth0=false & depth1=false & depth2=false & depth3=true & depth4=false & up=false & down=false -> next(depth0=false & depth1=false & depth2=false & depth3=true & depth4=false));
+assumption -- not_moving_keeps_depth_at_9
+	alw(depth0=true & depth1=false & depth2=false & depth3=true & depth4=false & up=false & down=false -> next(depth0=true & depth1=false & depth2=false & depth3=true & depth4=false));
+assumption -- not_moving_keeps_depth_at_10
+	alw(depth0=false & depth1=true & depth2=false & depth3=true & depth4=false & up=false & down=false -> next(depth0=false & depth1=true & depth2=false & depth3=true & depth4=false));
+assumption -- not_moving_keeps_depth_at_11
+	alw(depth0=true & depth1=true & depth2=false & depth3=true & depth4=false & up=false & down=false -> next(depth0=true & depth1=true & depth2=false & depth3=true & depth4=false));
+assumption -- not_moving_keeps_depth_at_12
+	alw(depth0=false & depth1=false & depth2=true & depth3=true & depth4=false & up=false & down=false -> next(depth0=false & depth1=false & depth2=true & depth3=true & depth4=false));
+assumption -- not_moving_keeps_depth_at_13
+	alw(depth0=true & depth1=false & depth2=true & depth3=true & depth4=false & up=false & down=false -> next(depth0=true & depth1=false & depth2=true & depth3=true & depth4=false));
+assumption -- not_moving_keeps_depth_at_14
+	alw(depth0=false & depth1=true & depth2=true & depth3=true & depth4=false & up=false & down=false -> next(depth0=false & depth1=true & depth2=true & depth3=true & depth4=false));
+assumption -- not_moving_keeps_depth_at_15
+	alw(depth0=true & depth1=true & depth2=true & depth3=true & depth4=false & up=false & down=false -> next(depth0=true & depth1=true & depth2=true & depth3=true & depth4=false));
+assumption -- not_moving_keeps_depth_at_16
+	alw(depth0=false & depth1=false & depth2=false & depth3=false & depth4=true & up=false & down=false -> next(depth0=false & depth1=false & depth2=false & depth3=false & depth4=true));
+assumption -- not_moving_keeps_depth_at_17
+	alw(depth0=true & depth1=false & depth2=false & depth3=false & depth4=true & up=false & down=false -> next(depth0=true & depth1=false & depth2=false & depth3=false & depth4=true));
+assumption -- not_moving_keeps_depth_at_18
+	alw(depth0=false & depth1=true & depth2=false & depth3=false & depth4=true & up=false & down=false -> next(depth0=false & depth1=true & depth2=false & depth3=false & depth4=true));
+assumption -- not_moving_keeps_depth_at_19
+	alw(depth0=true & depth1=true & depth2=false & depth3=false & depth4=true & up=false & down=false -> next(depth0=true & depth1=true & depth2=false & depth3=false & depth4=true));
+assumption -- not_moving_keeps_depth_at_20
+	alw(depth0=false & depth1=false & depth2=true & depth3=false & depth4=true & up=false & down=false -> next(depth0=false & depth1=false & depth2=true & depth3=false & depth4=true));
+assumption -- not_moving_keeps_depth_at_21
+	alw(depth0=true & depth1=false & depth2=true & depth3=false & depth4=true & up=false & down=false -> next(depth0=true & depth1=false & depth2=true & depth3=false & depth4=true));
+assumption -- not_moving_keeps_depth_at_22
+	alw(depth0=false & depth1=true & depth2=true & depth3=false & depth4=true & up=false & down=false -> next(depth0=false & depth1=true & depth2=true & depth3=false & depth4=true));
+assumption -- not_moving_keeps_depth_at_23
+	alw(depth0=true & depth1=true & depth2=true & depth3=false & depth4=true & up=false & down=false -> next(depth0=true & depth1=true & depth2=true & depth3=false & depth4=true));
+
+assumption -- alwEv_divers_at_depth_1
+	alwEv(diver_at_depth1=true);
+assumption -- alwEv_divers_at_depth_2
+	alwEv(diver_at_depth2=true);
+assumption -- alwEv_divers_at_depth_3
+	alwEv(diver_at_depth3=true);
+assumption -- alwEv_divers_at_depth_4
+	alwEv(diver_at_depth4=true);
+
+assumption -- diver_gets_rescued_if_submarine_depth_1
+	alw(diver_at_depth1=true & depth0=true & depth1=false & depth2=true & depth3=false & depth4=false->next(diver_at_depth1=false));
+assumption -- diver_gets_rescued_if_submarine_depth_2
+	alw(diver_at_depth2=true & depth0=true & depth1=true & depth2=false & depth3=true & depth4=false->next(diver_at_depth2=false));
+assumption -- diver_gets_rescued_if_submarine_depth_3
+	alw(diver_at_depth3=true & depth0=true & depth1=false & depth2=false & depth3=false & depth4=true->next(diver_at_depth3=false));
+assumption -- diver_gets_rescued_if_submarine_depth_4
+	alw(diver_at_depth4=true & depth0=true & depth1=true & depth2=true & depth3=false & depth4=true->next(diver_at_depth4=false));
+
+assumption -- persistent_diver_at_depth_1
+	alw(diver_at_depth1=true & !(depth0=true & depth1=false & depth2=true & depth3=false & depth4=false)->next(diver_at_depth1=true));
+assumption -- persistent_diver_at_depth_2
+	alw(diver_at_depth2=true & !(depth0=true & depth1=true & depth2=false & depth3=true & depth4=false)->next(diver_at_depth2=true));
+assumption -- persistent_diver_at_depth_3
+	alw(diver_at_depth3=true & !(depth0=true & depth1=false & depth2=false & depth3=false & depth4=true)->next(diver_at_depth3=true));
+assumption -- persistent_diver_at_depth_4
+	alw(diver_at_depth4=true & !(depth0=true & depth1=true & depth2=true & depth3=false & depth4=true)->next(diver_at_depth4=true));
+
+assumption -- alwEv reset_flag=false
+	alwEv(reset_flag=false);
+
+assumption -- always operational below surface
+	alw((depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> operational=true);
+
+assumption -- always operational when max oxygen
+	alw((oxygen6=true) -> operational=true);
+
+assumption -- faster_rate never triggers at the surface
+	alw(faster_rate=false & depth0=false & depth1=false & depth2=false & depth3=false & depth4=false -> next(faster_rate=false));
+
+assumption -- always faster rate after trigger
+	alw(faster_rate=true -> next(faster_rate=true));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_64
+        alw(faster_rate=false & oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=true & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_63
+        alw(faster_rate=false & oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_62
+        alw(faster_rate=false & oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_61
+        alw(faster_rate=false & oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_60
+        alw(faster_rate=false & oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_59
+        alw(faster_rate=false & oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_58
+        alw(faster_rate=false & oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_57
+        alw(faster_rate=false & oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_56
+        alw(faster_rate=false & oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_55
+        alw(faster_rate=false & oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_54
+        alw(faster_rate=false & oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_53
+        alw(faster_rate=false & oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_52
+        alw(faster_rate=false & oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_51
+        alw(faster_rate=false & oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_50
+        alw(faster_rate=false & oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_49
+        alw(faster_rate=false & oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=true));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_48
+        alw(faster_rate=false & oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_47
+        alw(faster_rate=false & oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_46
+        alw(faster_rate=false & oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_45
+        alw(faster_rate=false & oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_44
+        alw(faster_rate=false & oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_43
+        alw(faster_rate=false & oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_42
+        alw(faster_rate=false & oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_41
+        alw(faster_rate=false & oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_40
+        alw(faster_rate=false & oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_39
+        alw(faster_rate=false & oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_38
+        alw(faster_rate=false & oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_37
+        alw(faster_rate=false & oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_36
+        alw(faster_rate=false & oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_35
+        alw(faster_rate=false & oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_34
+        alw(faster_rate=false & oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_33
+        alw(faster_rate=false & oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_32
+        alw(faster_rate=false & oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=true & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_31
+        alw(faster_rate=false & oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_30
+        alw(faster_rate=false & oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_29
+        alw(faster_rate=false & oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_28
+        alw(faster_rate=false & oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_27
+        alw(faster_rate=false & oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_26
+        alw(faster_rate=false & oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_25
+        alw(faster_rate=false & oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_24
+        alw(faster_rate=false & oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_23
+        alw(faster_rate=false & oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_22
+        alw(faster_rate=false & oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_21
+        alw(faster_rate=false & oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_20
+        alw(faster_rate=false & oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_19
+        alw(faster_rate=false & oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_18
+        alw(faster_rate=false & oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_17
+        alw(faster_rate=false & oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_16
+        alw(faster_rate=false & oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=true & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_15
+        alw(faster_rate=false & oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_14
+        alw(faster_rate=false & oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_13
+        alw(faster_rate=false & oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_12
+        alw(faster_rate=false & oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_11
+        alw(faster_rate=false & oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_10
+        alw(faster_rate=false & oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_9
+        alw(faster_rate=false & oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_8
+        alw(faster_rate=false & oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=true & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_7
+        alw(faster_rate=false & oxygen0=true & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_6
+        alw(faster_rate=false & oxygen0=false & oxygen1=true & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_5
+        alw(faster_rate=false & oxygen0=true & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_4
+        alw(faster_rate=false & oxygen0=false & oxygen1=false & oxygen2=true & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_3
+        alw(faster_rate=false & oxygen0=true & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_2
+        alw(faster_rate=false & oxygen0=false & oxygen1=true & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_1
+        alw(faster_rate=false & oxygen0=true & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+assumption -- keep_faster_rate_false_at_oxygen_level_0
+        alw(faster_rate=false & oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false & (depth0=true | depth1=true | depth2=true | depth3=true | depth4=true) -> next(faster_rate=false));
+
+guarantee -- submarine_not_moving_in_beginning
+	ini up=false & down=false & rescues1=false & rescues2=false & rescues3=false & rescues4=false;
+guarantee -- oxygen_false_no_action
+	alw(((oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false) | operational=false)->up=false & down=false);
+guarantee -- cannot_go_up_and_down_at_same_time
+	alw(up=false | down=false);
+guarantee -- rescue1_when_diver_at_depth1_false
+	alw(PREV(diver_at_depth1=true) & diver_at_depth1=false -> rescues1=true);
+guarantee -- rescue1_false_otherwise
+	alw(PREV(diver_at_depth1=false) | diver_at_depth1=true -> rescues1=false);
+guarantee -- rescue2_when_diver_at_depth2_false
+	alw(PREV(diver_at_depth2=true) & diver_at_depth2=false -> rescues2=true);
+guarantee -- rescue2_false_otherwise
+	alw(PREV(diver_at_depth2=false) | diver_at_depth2=true -> rescues2=false);
+guarantee -- rescue3_when_diver_at_depth3_false
+	alw(PREV(diver_at_depth3=true) & diver_at_depth3=false -> rescues3=true);
+guarantee -- rescue3_false_otherwise
+	alw(PREV(diver_at_depth3=false) | diver_at_depth3=true -> rescues3=false);
+guarantee -- rescue4_when_diver_at_depth4_false
+	alw(PREV(diver_at_depth4=true) & diver_at_depth4=false -> rescues4=true);
+guarantee -- rescue4_false_otherwise
+	alw(PREV(diver_at_depth4=false) | diver_at_depth4=true -> rescues4=false);
+
+guarantee -- alwEv_rescue_diver_at_depth_1
+	alwEv(rescues1=true);
+guarantee -- alwEv_rescue_diver_at_depth_2
+	alwEv(rescues2=true);
+
+guarantee -- always_oxygen_non_zero_or_depth_zero 
+	alw(!(oxygen0=false & oxygen1=false & oxygen2=false & oxygen3=false & oxygen4=false & oxygen5=false & oxygen6=false) | (depth0=false & depth1=false & depth2=false & depth3=false & depth4=false));

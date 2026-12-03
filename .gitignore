@@ -16,3 +16,16 @@ logs/
 logdir0/
 *.log
 *.venv
+# ch8: large outputs stay local (and on gpu16); summaries, plots, specs, controllers and the README are committed
+results/ch8_overnight/**/runs/
+results/ch8_overnight/**/*_steps.csv.gz
+results/ch8_overnight/models/
+results/ch8_overnight/models_nofinal/
+results/ch8_overnight/seaquest/models/
+results/ch8_overnight/batched_runs_superseded/
+results/ch8_overnight/executor_validation/minepump*/
+results/ch8_overnight/retrained_nofinal/minepump*/S*/runs/
+results/ch8_overnight/adaptation/out/**/intermediate_specs/
+results/ch8_overnight/**/*.pdf
+results/ch8_overnight/controllers/seaquest/**/*.bdd
+results/ch8_overnight/further_case_studies/synth/**/*.bdd

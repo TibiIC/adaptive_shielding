@@ -1,0 +1,2 @@
+mp_v1_multi t0 fastlas: rc=124 (stopped at the 1 h limit) 3600.3s, 0 realisable candidate(s) in /opt/artifact/code/tests/test_files/out/case_study_3/mp_v1_multi_trace0_fastlas_ogis_2026-12-03
+final step mp_v1_multi_trace0_fastlas_ogis_2026-12-03: rc=1, 0 learned solution(s)

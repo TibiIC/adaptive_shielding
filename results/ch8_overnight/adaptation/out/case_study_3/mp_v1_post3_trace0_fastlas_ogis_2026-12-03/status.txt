@@ -1,0 +1,11 @@
+case study : case_study_3 / mp_v1_post3 / trace 0
+learner    : fastlas (n_runs=10)
+started    : 2026-12-03 01:40:54
+elapsed    : 2m25s
+depth      : 0
+node       : 1 (queue 0, 1 explored)
+phase      : done
+in phase   : 0.6s
+solutions  : 1 final, 19 intermediate
+updated    : 01:43:19
+memory     : self_maxrss_mb=517.3 children_maxrss_mb=434.2 cgroup_peak_mb=597.6 jvm_heap_peak_mb=101.1 jvm_old_peak_mb=49.1 jvm_heap_max_mb=4096.0

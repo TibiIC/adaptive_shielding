@@ -1,0 +1,56 @@
+[
+ {
+  "case": "traffic_single",
+  "F_encoded": 1,
+  "result": "synthesised",
+  "seconds": 2.0
+ },
+ {
+  "case": "traffic_updated",
+  "F_encoded": 2,
+  "result": "synthesised",
+  "seconds": 1.4
+ },
+ {
+  "case": "lift",
+  "F_encoded": 3,
+  "result": "synthesised",
+  "seconds": 1.4
+ },
+ {
+  "case": "pcar",
+  "F_encoded": 1,
+  "result": "synthesised",
+  "seconds": 1.6
+ },
+ {
+  "case": "colorsort",
+  "F_encoded": 4,
+  "result": "synthesised",
+  "seconds": 2.6
+ },
+ {
+  "case": "elevator",
+  "F_encoded": 0,
+  "result": "synthesised",
+  "seconds": 1.4
+ },
+ {
+  "case": "gyro",
+  "F_encoded": 1,
+  "result": "synthesised",
+  "seconds": 1.2
+ },
+ {
+  "case": "amba",
+  "F_encoded": 6,
+  "result": "error: Error: Could not prepare game input from Spectra file. Please verify that the file is a valid Spectra specification.",
+  "seconds": 1.6
+ },
+ {
+  "case": "genbuf",
+  "F_encoded": 0,
+  "result": "synthesised",
+  "seconds": 2.7
+ }
+]
