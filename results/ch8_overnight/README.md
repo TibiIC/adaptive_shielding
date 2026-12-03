@@ -459,6 +459,8 @@ Reading the table:
   - previous jar, same conditions, same day: **11/100**.
 
   Raw: `logs/executor_fault.jsonl`, tags `fixedjar_finalization_on_bg2ms` and `origjar_finalization_on_bg2ms_control`.
+
+  Pure-Java driver (`ExecutorStress`, 200 repetitions, `System.gc()` every 2 ms, default heap, finalization enabled): fixed jar **0/200**, previous jar **2/200**. Raw: `logs/executor_java_fixedjar_bg2.txt`, `logs/executor_java_origjar_bg2_control.txt`.
 - **Sanity:** two deployments with the new jar are identical step for step to the reported ones: `dqn_gr1_static` S1 seed 0 (v1), and `dqn_gr1_adaptive_old` S2 seed 3 (v2, originally run on gpu16 with the old jar).
 - **Kept:** `--finalization=disabled` stays the default as belt and braces.
 - **Memory caveat:** with a deliberately tiny heap (`-Xmx48m`/`64m`) both the old and the new jar run out of memory in the pure-Java stress driver. The new one does so earlier, because deferred frees keep nodes slightly longer.

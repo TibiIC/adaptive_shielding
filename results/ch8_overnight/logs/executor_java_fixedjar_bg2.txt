@@ -1,0 +1,10 @@
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by net.sf.javabdd.CUDDFactory in an unnamed module (file:/private/tmp/claude-502/exec_build/spectra-executor.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+Starting GC cycle  #1: 50021 nodes / 49999 free
+Garbage collection #1: 50021 nodes / 49999 free / 0.006s / 0.006s total
+Starting GC cycle  #2: 50021 nodes / 49995 free
+Garbage collection #2: 50021 nodes / 49995 free / 0.001s / 0.007s total
+SUMMARY reps_run=200 faulty_reps=0 bg_ms=2 finalization=default
